@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#6D3BF5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Üsküp Öğrenci">
+<title>Üsküp Öğrenci — mobil uygulama prototipi</title>
+<meta name="description" content="Üsküp'te okuyan öğrenciler için mobil uygulama prototipi: ders notu ve sınav arşivi, ikamet kartı işlemleri, kiralık konut ilanları ve Türk mekânlarından sipariş.">
+<meta name="author" content="Deniz Aktaş">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Üsküp Öğrenci — mobil uygulama prototipi">
+<meta property="og:description" content="Ders arşivi, ikamet işlemleri, konut ve yemek — tek ekranda çalışan interaktif prototip.">
+<meta property="og:url" content="https://fwpxpxzxkg-jpg.github.io/uskup-ogrenci/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fwpxpxzxkg-jpg.github.io/uskup-ogrenci/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236D3BF5'/><text x='16' y='23' font-family='sans-serif' font-size='17' font-weight='bold' fill='%23ffffff' text-anchor='middle'>Ü</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --violet:#6D3BF5; --pink:#FF2E74; --green:#00B87C; --orange:#FF7A18;
+  --cyan:#00B7E0; --yellow:#FFC212; --night:#171233; --slate:#6B6790;
+  --bg:#F6F5FC; --line:#E7E4F5;
+}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{
+  font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#120E29;color:var(--night);
+  display:flex;align-items:center;justify-content:center;
+}
+@media(min-width:760px){body{padding:24px}}
+#phone{
+  width:100%;max-width:430px;height:100dvh;background:var(--bg);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+}
+@media(min-width:760px){#phone{height:880px;border-radius:36px;box-shadow:0 34px 80px rgba(0,0,0,.6)}}
+svg{display:block;flex:0 0 auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* ---- üst ---- */
+#top{
+  flex:0 0 auto;color:#fff;position:relative;z-index:4;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px;
+  background:linear-gradient(120deg,#6D3BF5 0%,#A32BE8 52%,#FF2E74 100%);
+  display:flex;align-items:center;gap:12px;
+}
+#top h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+#top .sub{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.85;margin-top:3px;letter-spacing:.07em}
+.bell{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;position:relative}
+.bell b{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--yellow);
+  color:var(--night);font-size:9.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+
+/* ---- ekran ---- */
+#screen{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#screen::-webkit-scrollbar{width:0}
+.pad{padding:16px 16px 28px}
+.muted{font-size:13px;color:var(--slate);line-height:1.55;margin:0}
+
+.sec{display:flex;align-items:center;gap:9px;margin:22px 0 11px}
+.sec b{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.sec i{flex:1;height:2px;background:var(--line);border-radius:2px}
+.sec u{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate);text-decoration:none}
+
+/* ---- akordeon ---- */
+.acc{background:#fff;border-radius:18px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 20px rgba(23,18,51,.05)}
+.acc-h{width:100%;display:flex;align-items:center;gap:12px;padding:14px 15px;text-align:left}
+.acc-h .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.acc-h .tx{flex:1;min-width:0}
+.acc-h .tx b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.acc-h .tx small{display:block;font-size:12px;color:var(--slate);margin-top:2px}
+.acc-h .tx em{display:block;font-size:11.5px;color:#9B96C0;font-style:normal;margin-top:1px}
+.chev{transition:transform .22s;color:var(--slate)}
+.chev.open{transform:rotate(180deg)}
+.acc-b{padding:0 15px 15px;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.sub-acc{border-radius:14px;background:var(--bg);margin-bottom:8px;overflow:hidden}
+.sub-h{width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;text-align:left}
+.sub-h b{font-size:14px;font-weight:600;display:block}
+.sub-h small{font-size:11.5px;color:var(--slate);display:block;margin-top:1px}
+.sub-b{padding:0 13px 13px}
+.bullet{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+
+/* ---- satır ---- */
+.file{display:flex;align-items:center;gap:11px;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:7px;
+  box-shadow:0 1px 0 var(--line);width:100%;text-align:left}
+.file .m{flex:1;min-width:0}
+.file .m b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.file .m small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate);margin-top:2px}
+.mini{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto}
+.sq{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:var(--bg);color:var(--slate)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.pills{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px}
+.pills::-webkit-scrollbar{height:0}
+.pill{font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:99px;background:#fff;color:var(--slate);
+  white-space:nowrap;box-shadow:0 1px 0 var(--line)}
+.pill.on{color:#fff}
+.btn{width:100%;font-size:14.5px;font-weight:700;padding:14px;border-radius:14px;display:flex;
+  align-items:center;justify-content:center;gap:8px;color:#fff}
+.btn.soft{background:var(--bg);color:var(--night)}
+.btn[disabled]{opacity:.45}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ---- profil ---- */
+.hero{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#171233 0%,#3B1E8C 55%,#6D3BF5 100%)}
+.hero::after{content:'';position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-80px;
+  background:radial-gradient(circle,#FF2E74 0%,rgba(255,46,116,0) 70%)}
+.hero .av{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:19px;
+  background:linear-gradient(140deg,var(--yellow),var(--orange));color:var(--night);flex:0 0 auto}
+.hero h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hero .r{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.8;margin-top:3px}
+.hero .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative}
+.hero .g{background:rgba(255,255,255,.14);border-radius:13px;padding:10px}
+.hero .g b{display:block;font-size:17px;font-weight:800}
+.hero .g small{display:block;font-size:9.5px;opacity:.78;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{border-radius:18px;padding:15px;color:#fff;display:flex;flex-direction:column;gap:12px;text-align:left}
+.q b{font-size:15.5px;font-weight:700}
+.q small{font-size:11.5px;opacity:.88;display:block;margin-top:2px}
+.q .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+
+svg.map{width:100%;display:block;border-radius:16px}
+.ml{font-family:'JetBrains Mono',monospace;font-size:5.4px}
+
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.tick{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.tick:last-of-type{border-bottom:0}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.tick span{flex:1;font-size:13.5px;line-height:1.4}
+.stp{display:flex;gap:11px;padding:9px 0}
+.stp b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 auto}
+.stp span{font-size:13.5px;line-height:1.5;padding-top:3px}
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 1px 0 var(--line)}
+.search input{border:0;outline:0;background:none;font:inherit;font-size:16px;width:100%;color:var(--night)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border-radius:14px;padding:14px}
+.spec small{color:var(--slate);font-size:11px}
+.spec div>div{font-weight:700;margin-top:2px;font-size:14px}
+
+.receipt{background:#fff;border-radius:16px;padding:18px 16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  box-shadow:0 8px 24px rgba(23,18,51,.08)}
+.receipt .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.receipt hr{border:0;border-top:2px dashed var(--line);margin:11px 0}
+.cart{position:sticky;bottom:0;margin:14px -15px -15px;padding:13px 15px;background:var(--night);color:#fff;
+  display:flex;align-items:center;gap:11px}
+.cart b{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;flex:1}
+.cart button{font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;background:var(--yellow);color:var(--night)}
+.empty{background:#fff;border-radius:18px;padding:26px 18px;text-align:center}
+
+/* ---- alt menü ---- */
+#tabs{flex:0 0 auto;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  padding:9px 6px calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(23,18,51,.07)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;border-radius:13px;color:#A7A2C8}
+.tab span{font-size:9.5px;font-weight:700}
+
+/* ---- bildirim ---- */
+#sheet{position:absolute;inset:0;background:rgba(18,14,41,.6);z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+#sheet.hide{display:none}
+.sheet-in{background:var(--bg);border-radius:24px 24px 0 0;max-height:84%;overflow-y:auto;animation:up .24s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+.tg{width:48px;height:27px;border-radius:99px;background:var(--line);position:relative;flex:0 0 auto}
+.tg i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .18s}
+.tg.on{background:var(--green)} .tg.on i{left:24px}
+.nrow{background:#fff;border-radius:16px;padding:13px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.nrow b{font-size:14px;display:block;line-height:1.3}
+.nrow small{font-size:12px;color:var(--slate)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <header id="top"></header>
+  <main id="screen"></main>
+  <nav id="tabs"></nav>
+  <div id="sheet" class="hide"></div>
+</div>
+
+<script>
+/* ================= İKONLAR ================= */
+const P={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+cap:'<path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+card:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/>',
+bld:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+food:'<path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10"/><path d="M17 3c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6zM17 9v12"/>',
+bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+check:'<path d="m5 13 4 4 10-10"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+dl:'<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',
+file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+srch:'<circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/>',
+x:'<path d="M6 6 18 18M18 6 6 18"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+nav:'<path d="m3 11 18-8-8 18-2-8z"/>',
+star:'<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',
+clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+cal:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+shield:'<path d="M12 3 20 6v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+key:'<circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 4l2 2M14 7l2 2"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/>',
+bag:'<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+pen:'<path d="M4 20h16"/><path d="M6 16 16 6l2 2L8 18H6z"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/>',
+sprk:'<path d="m12 4 1.8 4.2L18 10l-4.2 1.8L12 16l-1.8-4.2L6 10l4.2-1.8z"/>',
+stamp:'<path d="M9 11V7a3 3 0 0 1 6 0v4"/><path d="M5 11h14v4H5z"/><path d="M4 19h16"/>',
+bed:'<path d="M3 8v11M3 13h18v6"/><path d="M7 13v-3h6a4 4 0 0 1 4 3"/>',
+ruler:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+flame:'<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-5 1-8z"/>',
+cup:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M4 21h13"/>',
+fish:'<path d="M3 12c4-5 12-6 18 0-6 6-14 5-18 0z"/><circle cx="16" cy="11" r="1"/>',
+cake:'<path d="M4 20h16v-6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3z"/><path d="M12 8V5M8 8V6M16 8V6"/>',
+soup:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M3 20h18"/><path d="M9 7c0-1 1-1 1-2s-1-1-1-2M14 7c0-1 1-1 1-2s-1-1-1-2"/>',
+sand:'<path d="M4 9 12 4l8 5-8 5z"/><path d="M4 13l8 5 8-5"/>',
+pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+};
+const ic=(n,s=20,f='none')=>`<svg viewBox="0 0 24 24" fill="${f}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="${s}" height="${s}">${P[n]||''}</svg>`;
+
+/* ================= VERİ ================= */
+const C={violet:'#6D3BF5',pink:'#FF2E74',green:'#00B87C',orange:'#FF7A18',cyan:'#00B7E0',yellow:'#FFC212'};
+const ME={ad:'Deniz Aktaş',bas:'DA',uni:'UKIM · FINKI',sinif:'2. sınıf',no:'34/2025',mahalle:'Karpoš 3',kalan:34};
+
+const UNIS=[
+{id:'ibu',short:'IBU',name:'Uluslararası Balkan Üniversitesi',city:'Üsküp · Aerodrom',color:C.violet,depts:[
+ {id:'cs',n:'Bilgisayar Mühendisliği',mk:'Компјутерско инженерство',courses:[
+  {id:'a1',n:'Veri Yapıları ve Algoritmalar',mk:'Податочни структури',k:'CEN 202'},
+  {id:'a2',n:'Nesneye Yönelik Programlama',mk:'ООП',k:'CEN 211'},
+  {id:'a3',n:'Veritabanı Sistemleri',mk:'Бази на податоци',k:'CEN 305'}]},
+ {id:'isl',n:'İşletme',mk:'Менаџмент',courses:[
+  {id:'a4',n:'Mikro İktisat',mk:'Микроекономија',k:'ECO 101'},
+  {id:'a5',n:'Finansal Muhasebe',mk:'Финансиско сметководство',k:'BUS 204'}]},
+ {id:'ui',n:'Uluslararası İlişkiler',mk:'Меѓународни односи',courses:[
+  {id:'a6',n:'Balkan Siyasi Tarihi',mk:'Политичка историја на Балканот',k:'IR 210'}]},
+ {id:'mim',n:'Mimarlık',mk:'Архитектура',courses:[
+  {id:'a7',n:'Yapı Bilgisi',mk:'Градежни конструкции',k:'ARC 203'}]}]},
+{id:'ukim',short:'UKIM',name:'Kiril ve Metodi Üniversitesi',city:'Üsküp · Centar',color:C.pink,depts:[
+ {id:'finki',n:'FINKI — Bilgisayar Bilimleri',mk:'ФИНКИ',courses:[
+  {id:'b1',n:'Yapısal Programlama',mk:'Структурно програмирање',k:'F18L1S013'},
+  {id:'b2',n:'Ayrık Matematik',mk:'Дискретна математика',k:'F18L1S021'},
+  {id:'b3',n:'Algoritmalar ve Veri Yapıları',mk:'Алгоритми и податочни структури',k:'F18L2S057'},
+  {id:'b4',n:'İşletim Sistemleri',mk:'Оперативни системи',k:'F18L3S068'}]},
+ {id:'feit',n:'FEIT — Elektroteknik',mk:'ФЕИТ',courses:[
+  {id:'b5',n:'Devre Teorisi',mk:'Теорија на кола',k:'3ФЕИТ01'}]},
+ {id:'ekon',n:'Ekonomi Fakültesi',mk:'Економски факултет',courses:[
+  {id:'b6',n:'Makro İktisat',mk:'Макроекономија',k:'ЕФ-204'}]},
+ {id:'med',n:'Tıp Fakültesi',mk:'Медицински факултет',courses:[
+  {id:'b7',n:'Anatomi',mk:'Анатомија',k:'МФ-101'}]}]},
+{id:'viz',short:'VIZYON',name:'Uluslararası Vizyon Üniversitesi',city:'Gostivar',color:C.cyan,depts:[
+ {id:'vcs',n:'Bilgisayar Bilimleri',mk:'Компјутерски науки',courses:[
+  {id:'c1',n:'Web Programlama',mk:'Веб програмирање',k:'CS 220'},
+  {id:'c2',n:'Yapay Zekâya Giriş',mk:'Вовед во вештачка интелигенција',k:'CS 340'}]},
+ {id:'vp',n:'Psikoloji',mk:'Психологија',courses:[
+  {id:'c3',n:'Gelişim Psikolojisi',mk:'Развојна психологија',k:'PSY 201'}]},
+ {id:'vh',n:'Hukuk',mk:'Право',courses:[
+  {id:'c4',n:'Anayasa Hukuku',mk:'Уставно право',k:'LAW 102'}]}]},
+{id:'ugd',short:'UGD',name:'Goce Delçev Üniversitesi',city:'Ştip',color:C.green,depts:[
+ {id:'dis',n:'Diş Hekimliği',mk:'Дентална медицина',courses:[
+  {id:'d1',n:'Restoratif Diş Tedavisi',mk:'Реставративна стоматологија',k:'ДМ-305'}]},
+ {id:'ecz',n:'Eczacılık',mk:'Фармација',courses:[
+  {id:'d2',n:'Farmakoloji',mk:'Фармакологија',k:'ФА-210'}]},
+ {id:'tur',n:'Turizm',mk:'Туризам',courses:[
+  {id:'d3',n:'Turizm Ekonomisi',mk:'Економија на туризам',k:'ТУ-140'}]}]}];
+
+const DOCS=[
+{t:'Ders notu — Hafta 1–6',k:'not',s:'42 sayfa · 3.1 MB',d:'12.03.2026'},
+{t:'Ders notu — Hafta 7–14',k:'not',s:'51 sayfa · 3.9 MB',d:'28.04.2026'},
+{t:'Vize (Kolokvium I) 2025 — çözümlü',k:'sinav',s:'8 sayfa · 0.9 MB',d:'16.11.2025'},
+{t:'Final 2025 — çözümlü',k:'sinav',s:'11 sayfa · 1.2 MB',d:'22.01.2026'},
+{t:'Final 2024',k:'sinav',s:'9 sayfa · 0.8 MB',d:'19.01.2025'},
+{t:'Terim sözlüğü TR ⇄ MK',k:'not',s:'6 sayfa · 0.4 MB',d:'02.02.2026'}];
+
+const ISLEM=[
+{id:'ilk',t:'İkamet kartı — ilk başvuru',s:'Vizeyle girişten sonra 30 gün içinde',color:C.pink,i:'card',
+ note:'İlk kez başvuruyorsan bu listeyi takip et. Tek eksik evrak randevuyu iptal ettirir.',
+ docs:['Pasaport + tüm sayfaların fotokopisi','Üniversiteden öğrenci belgesi (потврда за студирање)','Kira sözleşmesi veya yurt belgesi (noter onaylı)','Sağlık sigortası poliçesi','Banka hesap özeti / geçim belgesi','Adli sicil kaydı (apostilli + çeviri)','Biyometrik fotoğraf 3.5 × 4.5 cm','Harç dekontu'],
+ steps:['Ev sahibiyle birlikte beyaz karton (адресна пријава) için adres kaydını yaptır.','Evrakları yeminli çevirmene ver, noter onayını al.','İçişleri Bakanlığı Yabancılar Şubesi’nden randevu al.','Randevuda parmak izi ve imza ver.','Kart 15–30 gün içinde hazır olur, SMS gelir.']},
+{id:'uzat',t:'İkamet kartı — uzatma',s:'Bitiş tarihinden 30 gün önce',color:C.violet,i:'stamp',
+ note:'Kartın 34 gün sonra doluyor. Uzatmaya şimdi başlaman gerekiyor.',
+ docs:['Mevcut ikamet kartı','Yeni dönem öğrenci belgesi','Güncel kira sözleşmesi','Sağlık sigortası yenileme','Harç dekontu'],
+ steps:['Üniversiteden güncel öğrenci belgesini al.','Sigortayı yenile, dekontu sakla.','Randevu al, dosyayı teslim et.','Yeni kartı alırken eskisini iade et.']},
+{id:'beyaz',t:'Beyaz karton (бела картичка)',s:'Adres kaydı · ev sahibiyle',color:C.cyan,i:'key',
+ note:'Taşındığın her adres için yeniden yapılır. Ev sahibi gelmezse işlem olmaz.',
+ docs:['Pasaport','Ev sahibinin kimliği','Tapu fotokopisi','Kira sözleşmesi'],
+ steps:['Ev sahibiyle mahalle karakoluna git.','Formu birlikte doldurun.','Kartonu aynı gün alırsın.']},
+{id:'sigorta',t:'Sağlık sigortası',s:'Yıllık poliçe · anlaşmalı acenteler',color:C.green,i:'shield',
+ note:'İkamet başvurusunda zorunlu. Öğrenci paketleri daha ucuz.',
+ docs:['Pasaport','Öğrenci belgesi','Poliçe ücreti'],
+ steps:['Acenteden öğrenci paketi teklifi al.','Poliçeyi başvuru tarihinden önce başlat.','Dekontu dosyaya ekle.']},
+{id:'noter',t:'Yeminli çeviri + noter',s:'Anlaşmalı bürolar · fiyat listesi',color:C.orange,i:'pen',
+ note:'Türkiye’den gelen evrak apostilli olmalı, sonra Makedoncaya çevrilmeli.',
+ docs:['Apostilli asıl evrak','Pasaport fotokopisi'],
+ steps:['Evrakı çeviri bürosuna bırak (1–2 gün).','Notere onaylat.','Aslı + çeviriyi birlikte sakla.']},
+{id:'vergi',t:'Vergi numarası (ЕДБ)',s:'Staj, banka hesabı ve iş için',color:C.violet,i:'wallet',
+ note:'Part-time çalışacaksan veya banka hesabı açacaksan gerekli.',
+ docs:['Pasaport','İkamet kartı','Başvuru formu'],
+ steps:['Vergi dairesine (УЈП) git.','Formu doldur ve teslim et.','Numara aynı gün verilir.']}];
+
+const AREAS=[{n:'Čair',x:60,y:20},{n:'Çarşı',x:58,y:30},{n:'Kapištec',x:40,y:30},{n:'Taftalidže',x:30,y:36},
+{n:'Debar Maalo',x:45,y:43},{n:'Karpoš',x:26,y:46},{n:'Centar',x:51,y:49},{n:'Aerodrom',x:66,y:70}];
+
+const RENTALS=[
+{id:'r1',t:'1+1 eşyalı, yeni boyalı',area:'Karpoš',x:26,y:46,price:260,rooms:'1+1',m2:48,floor:'3/5',tag:'Öğrenciye uygun',agent:'Vardar Emlak',dep:'1 kira',bills:'Hariç'},
+{id:'r2',t:'2+1 balkonlu, merkezde',area:'Debar Maalo',x:45,y:43,price:380,rooms:'2+1',m2:66,floor:'2/4',tag:'Yürüme mesafesi',agent:'Skopje Rent',dep:'1 kira',bills:'Hariç'},
+{id:'r3',t:'Stüdyo, faturalar dahil',area:'Aerodrom',x:66,y:70,price:200,rooms:'1+0',m2:32,floor:'6/8',tag:'Faturalar dahil',agent:'Vardar Emlak',dep:'Yok',bills:'Dahil'},
+{id:'r4',t:'3+1 paylaşımlı, ev arkadaşı aranıyor',area:'Taftalidže',x:30,y:36,price:450,rooms:'3+1',m2:84,floor:'1/3',tag:'Paylaşımlı',agent:'Kartal Konut',dep:'1 kira',bills:'Bölüşülür'},
+{id:'r5',t:'1+1 yeni bina, asansörlü',area:'Kapištec',x:40,y:30,price:320,rooms:'1+1',m2:52,floor:'4/6',tag:'Yeni bina',agent:'Skopje Rent',dep:'1 kira',bills:'Hariç'},
+{id:'r6',t:'2+1 ekonomik, çarşıya yakın',area:'Čair',x:60,y:20,price:230,rooms:'2+1',m2:58,floor:'2/4',tag:'Ekonomik',agent:'Kartal Konut',dep:'Yarım kira',bills:'Hariç'}];
+
+const FOOD=[
+{id:'f1',n:'Çarşı Kebap Evi',c:'Kebap',i:'flame',color:C.pink,area:'Eski Çarşı',x:58,y:30,r:4.7,eta:'30–40 dk',min:250,
+ menu:[['Adana kebap',390],['Urfa kebap',390],['Tavuk şiş',340],['Lahmacun',90],['Ayran',60]]},
+{id:'f2',n:'Vardar Pide & Lahmacun',c:'Pide',i:'sand',color:C.orange,area:'Centar',x:50,y:48,r:4.5,eta:'25–35 dk',min:200,
+ menu:[['Kaşarlı pide',210],['Kıymalı pide',230],['Lahmacun',85],['Mercimek çorbası',110]]},
+{id:'f3',n:'Anadolu Sofrası',c:'Ev yemeği',i:'soup',color:C.green,area:'Karpoš',x:26,y:46,r:4.8,eta:'35–45 dk',min:300,
+ menu:[['Günün menüsü',320],['Kuru fasulye + pilav',260],['İçli köfte (4 ad.)',240],['Cacık',90]]},
+{id:'f4',n:'Boğaziçi Çiğköfte',c:'Çiğköfte',i:'flame',color:C.violet,area:'Debar Maalo',x:45,y:43,r:4.4,eta:'20–30 dk',min:150,
+ menu:[['Çiğköfte dürüm',130],['Çiğköfte porsiyon',180],['Şalgam',70]]},
+{id:'f5',n:'Karpoš Kahvaltı Bahçesi',c:'Kahvaltı',i:'cup',color:C.cyan,area:'Karpoš',x:24,y:42,r:4.6,eta:'30–40 dk',min:350,
+ menu:[['Serpme kahvaltı (2 kişi)',690],['Menemen',220],['Simit + çay',90]]},
+{id:'f6',n:'Üsküp Baklavacısı',c:'Tatlı',i:'cake',color:C.pink,area:'Eski Çarşı',x:60,y:27,r:4.9,eta:'25–35 dk',min:200,
+ menu:[['Fıstıklı baklava (kg)',950],['Künefe',260],['Sütlaç',140]]},
+{id:'f7',n:'Ege Balık',c:'Balık',i:'fish',color:C.cyan,area:'Aerodrom',x:66,y:70,r:4.3,eta:'40–50 dk',min:400,
+ menu:[['Levrek ızgara',620],['Kalamar tava',480],['Meze tabağı',300]]},
+{id:'f8',n:'Dönerci Mehmet Usta',c:'Döner',i:'sand',color:C.orange,area:'Centar',x:52,y:50,r:4.5,eta:'20–30 dk',min:150,
+ menu:[['Et döner dürüm',210],['Tavuk döner dürüm',170],['İskender',450],['Ayran',60]]}];
+
+const NOTIFS=[
+{g:'Bugün',t:'Günaydın Deniz — bugün 2 dersin var',s:'İşletim Sistemleri 10:00 · Algoritmalar 14:00',c:C.cyan,i:'cal'},
+{g:'Bugün',t:'İkamet kartın 34 gün sonra doluyor',s:'Uzatma evrak listesini aç',c:C.pink,i:'clock'},
+{g:'Dün',t:'Yeni ders notu: Algoritmalar Hafta 7–14',s:'51 sayfa · PDF',c:C.violet,i:'file'},
+{g:'Dün',t:'Karpoš’ta yeni kiralık ilan',s:'1+1 eşyalı · 260 € · Vardar Emlak',c:C.green,i:'bld'},
+{g:'2 gün önce',t:'Çarşı Kebap Evi siparişin teslim edildi',s:'Sipariş #4821 · 540 ден',c:C.orange,i:'check'}];
+
+const TABS=[
+{k:'home',i:'home',l:'Ana sayfa',c:C.violet,t:['Merhaba Deniz','Üsküp öğrenci rehberi']},
+{k:'school',i:'cap',l:'Okul',c:C.pink,t:['Üniversiteler','Ders notu · sınav arşivi']},
+{k:'islem',i:'card',l:'İşlemler',c:C.cyan,t:['İşlemler','İkamet · beyaz karton · sigorta']},
+{k:'rent',i:'bld',l:'Konut',c:C.green,t:['Konut','Kiralık ilan · emlak iletişim']},
+{k:'food',i:'food',l:'Yemek',c:C.orange,t:['Yemek','Türk mekânları · sipariş']}];
+
+/* ================= DURUM ================= */
+const S={tab:'home',uni:null,dept:null,course:null,dFilter:'hepsi',got:{},
+  islem:'uzat',ticks:{},rentArea:'Hepsi',rent:null,
+  foodQ:'',foodCat:'Hepsi',food:null,cart:{},order:null,sheet:false,daily:true};
+const den=n=>n.toLocaleString('mk-MK')+' ден';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tog=(k,v)=>{S[k]=S[k]===v?null:v;};
+
+/* ================= HARİTA ================= */
+function map(points,active,h=180){
+  let s=`<svg class="map" viewBox="0 0 100 78" style="height:${h}px" role="img" aria-label="Üsküp haritası">
+  <rect width="100" height="78" fill="#E9E6FA"/><g fill="#DCD7F5">
+  <rect x="6" y="24" width="30" height="22" rx="3"/><rect x="38" y="18" width="26" height="26" rx="3"/>
+  <rect x="66" y="26" width="26" height="18" rx="3"/><rect x="10" y="56" width="34" height="18" rx="3"/>
+  <rect x="50" y="58" width="40" height="16" rx="3"/></g>
+  <path d="M-2 54 C 18 48, 34 60, 52 53 C 70 46, 84 56, 102 50" stroke="#00B7E0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".75"/>
+  <text x="3" y="51" class="ml" fill="#0093B5">Vardar</text>`;
+  AREAS.forEach(a=>s+=`<text x="${a.x}" y="${a.y-5}" class="ml" fill="#8B85BC" text-anchor="middle">${esc(a.n)}</text>`);
+  points.forEach(p=>{
+    const on=active===p.id;
+    if(on)s+=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${p.color}" opacity=".22"/>`;
+    s+=`<circle cx="${p.x}" cy="${p.y}" r="${on?4.2:3}" fill="${p.color}" stroke="#fff" stroke-width="1.1"/>`;
+    if(on)s+=`<text x="${p.x}" y="${p.y-7.5}" class="ml" fill="#171233" text-anchor="middle" style="font-weight:600">${esc(p.label)}</text>`;
+  });
+  return s+'</svg>';
+}
+const sec=(l,c='')=>`<div class="sec"><b>${l}</b><i></i><u>${c}</u></div>`;
+const accH=(color,icon,title,sub,extra,right,open,act)=>
+ `<button class="acc-h" data-act="${act}" aria-expanded="${open}">
+   <span class="ic" style="background:${color}">${ic(icon,20)}</span>
+   <span class="tx"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}${extra?`<em>${esc(extra)}</em>`:''}</span>
+   ${right||''}<span class="chev${open?' open':''}">${ic('chev',19)}</span></button>`;
+
+/* ================= EKRANLAR ================= */
+function home(){
+  const pts=[...FOOD.slice(0,4).map(f=>({id:f.id,x:f.x,y:f.y,label:f.n,color:C.orange})),
+             ...RENTALS.slice(0,3).map(r=>({id:r.id,x:r.x,y:r.y,label:r.area,color:C.green}))];
+  return `<div class="pad">
+  <div class="hero">
+    <div style="display:flex;gap:13px;align-items:center;position:relative">
+      <div class="av">${ME.bas}</div>
+      <div style="flex:1;min-width:0">
+        <h2>${ME.ad}</h2>
+        <div class="r">${ME.uni} · ${ME.sinif}</div>
+        <div class="r">No ${ME.no} · ${ME.mahalle}</div>
+      </div><span style="color:${C.yellow}">${ic('sprk',18)}</span>
+    </div>
+    <div class="grid">
+      <div class="g"><b>${ME.kalan}</b><small>gün · kart</small></div>
+      <div class="g"><b>12</b><small>PDF kayıtlı</small></div>
+      <div class="g"><b>4</b><small>gün · sınav</small></div>
+    </div>
+  </div>
+  ${sec('Bugün','28.08')}
+  <div class="acc">${accH(C.pink,'clock','İkamet kartın 34 gün sonra doluyor','Uzatma evraklarını aç','','',false,'go:islem')}</div>
+  <div class="acc">${accH(C.violet,'book','İşletim Sistemleri — bütünleme','4 gün kaldı · tekrar %72','','',false,'go:school')}</div>
+  ${sec('Bölümler','4')}
+  <div class="qg">${TABS.slice(1).map(t=>{
+    const n=t.k==='school'?'4 üniversite':t.k==='islem'?ISLEM.length+' işlem rehberi':t.k==='rent'?RENTALS.length+' ilan':FOOD.length+' mekân';
+    return `<button class="q" style="background:${t.c}" data-act="go:${t.k}">
+      <span class="ic">${ic(t.i,19)}</span><span><b>${t.l}</b><small>${n}</small></span></button>`;}).join('')}</div>
+  ${sec('Haritada','Üsküp')}
+  ${map(pts,null,185)}
+  <p class="muted" style="text-align:center;margin-top:10px">Turuncu = yemek · yeşil = kiralık</p></div>`;
+}
+
+function school(){
+  let h=`<div class="pad"><p class="muted">Üniversiteye dokun → bölümler açılır → derse dokun → PDF’ler açılır.</p>${sec('Üniversiteler',UNIS.length)}`;
+  UNIS.forEach(u=>{
+    const o=S.uni===u.id;
+    h+=`<div class="acc">${accH(u.color,'cap',u.short,u.name,u.city+' · '+u.depts.length+' bölüm','',o,'uni:'+u.id)}`;
+    if(o){h+='<div class="acc-b">';
+      u.depts.forEach(d=>{
+        const od=S.dept===d.id;
+        h+=`<div class="sub-acc"><button class="sub-h" data-act="dept:${d.id}" aria-expanded="${od}">
+          <span class="bullet" style="background:${u.color}"></span>
+          <span style="flex:1"><b>${esc(d.n)}</b><small>${esc(d.mk)} · ${d.courses.length} ders</small></span>
+          <span class="chev${od?' open':''}">${ic('chev',16)}</span></button>`;
+        if(od){h+='<div class="sub-b">';
+          d.courses.forEach(c=>{
+            const oc=S.course===c.id;
+            h+=`<div style="margin-bottom:7px"><button class="file" data-act="course:${c.id}" aria-expanded="${oc}">
+              <span class="mini" style="background:${u.color}1F;color:${u.color}">${ic('book',16)}</span>
+              <span class="m"><b>${esc(c.n)}</b><small>${esc(c.mk)} · ${c.k}</small></span>
+              <span class="chev${oc?' open':''}">${ic('chev',16)}</span></button>`;
+            if(oc){
+              h+=`<div style="padding:8px 0 4px"><div class="pills">`;
+              [['hepsi','Hepsi'],['not','Ders notu'],['sinav','Sınav']].forEach(([k,l])=>{
+                h+=`<button class="pill${S.dFilter===k?' on':''}" ${S.dFilter===k?`style="background:${u.color}"`:''} data-act="df:${k}">${l}</button>`;});
+              h+='</div>';
+              DOCS.filter(x=>S.dFilter==='hepsi'||x.k===S.dFilter).forEach((x,i)=>{
+                const key=c.id+i,sn=x.k==='sinav',dn=S.got[key];
+                h+=`<div class="file"><span class="mini" style="background:${sn?C.pink:C.violet}1F;color:${sn?C.pink:C.violet}">${ic('file',15)}</span>
+                <span class="m"><b>${esc(x.t)}</b><small>${x.s} · ${x.d}</small></span>
+                <button class="sq" style="${dn?`background:${C.green};color:#fff`:`background:${C.violet}1F;color:${C.violet}`}" data-act="got:${key}" aria-label="${dn?'İndirildi':'İndir'}">${ic(dn?'check':'dl',15)}</button></div>`;});
+              h+='</div>';}
+            h+='</div>';});
+          h+='</div>';}
+        h+='</div>';});
+      h+='</div>';}
+    h+='</div>';});
+  return h+'</div>';
+}
+
+function islem(){
+  let h=`<div class="pad"><p class="muted">Her işlem ayrı bir rehber. Dokun, evrak listesi ve sıra açılsın.</p>${sec('İşlem rehberleri',ISLEM.length)}`;
+  ISLEM.forEach(s=>{
+    const o=S.islem===s.id,done=s.docs.filter((_,i)=>S.ticks[s.id+i]).length;
+    const right=`<span class="badge" style="background:${s.color}1A;color:${s.color}">${done}/${s.docs.length}</span>`;
+    h+=`<div class="acc">${accH(s.color,s.i,s.t,s.s,'',right,o,'islem:'+s.id)}`;
+    if(o){
+      h+=`<div class="acc-b"><p class="muted">${esc(s.note)}</p>
+      <div class="bar" style="margin:12px 0 14px"><i style="width:${done/s.docs.length*100}%;background:${s.color}"></i></div>
+      <div class="lbl" style="margin-bottom:4px">Evraklar</div>`;
+      s.docs.forEach((d,i)=>{const key=s.id+i,on=S.ticks[key];
+        h+=`<button class="tick" data-act="tick:${key}" role="checkbox" aria-checked="${!!on}">
+        <span class="check" ${on?`style="background:${s.color};border-color:${s.color};color:#fff"`:''}>${on?ic('check',14):''}</span>
+        <span style="${on?'opacity:.45;text-decoration:line-through':''}">${esc(d)}</span></button>`;});
+      h+=`<div class="lbl" style="margin:16px 0 2px">Sıra</div>`;
+      s.steps.forEach((st,i)=>{h+=`<div class="stp"><b style="background:${s.color}">${i+1}</b><span>${esc(st)}</span></div>`;});
+      h+=`<div style="margin-top:12px">${map([{id:'mvr',x:51,y:49,label:'Yabancılar Şubesi',color:s.color}],'mvr',150)}</div>
+      <div class="g2" style="margin-top:10px">
+        <button class="btn" style="background:${s.color}">${ic('nav',15)} Yol tarifi</button>
+        <button class="btn soft">${ic('phone',15)} Bilgi hattı</button></div></div>`;}
+    h+='</div>';});
+  return h+'</div>';
+}
+
+function rent(){
+  const areas=['Hepsi',...new Set(RENTALS.map(r=>r.area))];
+  const list=RENTALS.filter(r=>S.rentArea==='Hepsi'||r.area===S.rentArea);
+  let h=`<div class="pad"><div class="pills">`;
+  areas.forEach(a=>h+=`<button class="pill${S.rentArea===a?' on':''}" ${S.rentArea===a?`style="background:${C.green}"`:''} data-act="ra:${a}">${esc(a)}</button>`);
+  h+=`</div><div style="margin-top:12px">${map(list.map(r=>({id:r.id,x:r.x,y:r.y,label:r.area,color:C.green})),S.rent)}</div>
+  ${sec('Kiralık ilanlar',list.length)}`;
+  if(!list.length)h+=`<div class="empty"><b style="font-size:15px">Bu mahallede ilan yok</b>
+    <p class="muted" style="margin-top:6px">Başka mahalle seç veya filtreyi kaldır.</p>
+    <button class="btn" style="background:${C.green};margin-top:12px" data-act="ra:Hepsi">Tüm ilanlar</button></div>`;
+  list.forEach(r=>{
+    const o=S.rent===r.id;
+    const right=`<span class="badge" style="background:${C.green}1A;color:#00875C;font-size:12px">${r.price} €</span>`;
+    h+=`<div class="acc">${accH(C.green,'bld',r.t,`${r.rooms} · ${r.m2} m² · ${r.area}`,'',right,o,'rent:'+r.id)}`;
+    if(o)h+=`<div class="acc-b">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="badge" style="background:${C.green}1A;color:#00875C">${esc(r.tag)}</span>
+        <span class="badge" style="background:${C.violet}1A;color:${C.violet}">${esc(r.agent)}</span>
+        <span class="badge" style="background:${C.orange}1A;color:#C25200">Fatura: ${r.bills}</span></div>
+      <div class="spec">
+        <div><small>Oda</small><div>${ic('bed',14)} ${r.rooms}</div></div>
+        <div><small>Alan</small><div>${ic('ruler',14)} ${r.m2} m²</div></div>
+        <div><small>Kat</small><div>${r.floor}</div></div>
+        <div><small>Depozito</small><div>${r.dep}</div></div></div>
+      <div style="margin-top:12px">${map([{id:r.id,x:r.x,y:r.y,label:r.area,color:C.green}],r.id,150)}</div>
+      <div class="g2" style="margin-top:10px">
+        <button class="btn" style="background:${C.green}">${ic('phone',15)} Ara</button>
+        <button class="btn soft">${ic('nav',15)} Yol tarifi</button></div>
+      <p class="muted" style="margin-top:10px">İkamet başvurusunda kullanacaksan sözleşme noter onaylı olmalı.</p></div>`;
+    h+='</div>';});
+  return h+'</div>';
+}
+
+function food(){
+  if(S.order){const o=S.order;
+    return `<div class="pad">
+    <div style="text-align:center;padding:10px 0 18px">
+      <div style="width:62px;height:62px;border-radius:22px;background:${C.green};display:grid;place-items:center;margin:0 auto 12px;color:#fff">${ic('check',30)}</div>
+      <b style="font-size:20px">Sipariş alındı</b>
+      <p class="muted" style="margin-top:4px">${esc(o.r.n)} hazırlamaya başladı · ${o.r.eta}</p></div>
+    <div class="receipt">
+      <div style="text-align:center;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:11px">${esc(o.r.n)}</div>
+      <div style="text-align:center;font-size:10px;color:var(--slate);margin-top:4px">${esc(o.r.area)}, Skopje</div><hr>
+      ${o.items.map(([n,q])=>`<div class="r"><span>${q} × ${esc(n)}</span><span>${den((o.r.menu.find(m=>m[0]===n)||[0,0])[1]*q)}</span></div>`).join('')}<hr>
+      <div class="r"><span>Ara toplam</span><span>${den(o.total)}</span></div>
+      <div class="r"><span>Kurye</span><span>${den(60)}</span></div>
+      <div class="r" style="font-weight:600;font-size:14.5px"><span>TOPLAM</span><span>${den(o.total+60)}</span></div><hr>
+      <div class="r"><span>Sipariş</span><span>#${o.no}</span></div>
+      <div class="r"><span>Teslimat</span><span>${ME.mahalle}</span></div></div>
+    ${sec('Kurye','yolda')}
+    ${map([{id:o.r.id,x:o.r.x,y:o.r.y,label:o.r.n,color:C.orange},{id:'ev',x:26,y:46,label:'Ev',color:C.violet}],o.r.id,155)}
+    <div class="g2" style="margin-top:12px">
+      <button class="btn soft">${ic('phone',15)} Mekânı ara</button>
+      <button class="btn" style="background:${C.orange}" data-act="done">Bitti</button></div></div>`;}
+
+  const cats=['Hepsi',...new Set(FOOD.map(f=>f.c))];
+  const list=FOOD.filter(f=>(S.foodCat==='Hepsi'||f.c===S.foodCat)&&
+    (f.n.toLowerCase().includes(S.foodQ.toLowerCase())||f.area.toLowerCase().includes(S.foodQ.toLowerCase())));
+  let h=`<div class="pad">
+  <div class="search">${ic('srch',17)}<input id="fq" value="${esc(S.foodQ)}" placeholder="Mekân veya mahalle ara">
+  ${S.foodQ?`<button class="sq" data-act="fqx" aria-label="Temizle">${ic('x',14)}</button>`:''}</div>
+  <div class="pills" style="margin-top:11px">`;
+  cats.forEach(c=>h+=`<button class="pill${S.foodCat===c?' on':''}" ${S.foodCat===c?`style="background:${C.orange}"`:''} data-act="fc:${c}">${esc(c)}</button>`);
+  h+=`</div><div style="margin-top:12px">${map(list.map(f=>({id:f.id,x:f.x,y:f.y,label:f.n,color:f.color})),S.food)}</div>
+  ${sec('Türk mekânları',list.length)}`;
+  if(!list.length)h+=`<div class="empty"><b style="font-size:15px">Aramaya uyan mekân yok</b>
+    <p class="muted" style="margin-top:6px">Yazıyı kısalt veya kategoriyi kaldır.</p>
+    <button class="btn" style="background:${C.orange};margin-top:12px" data-act="fclear">Filtreyi temizle</button></div>`;
+
+  list.forEach(f=>{
+    const o=S.food===f.id;
+    const right=`<span class="badge" style="background:${C.yellow}26;color:#8A6100">${ic('star',11,'#8A6100')} ${f.r}</span>`;
+    h+=`<div class="acc">${accH(f.color,f.i,f.n,`${f.c} · ${f.area} · ${f.eta}`,'',right,o,'food:'+f.id)}`;
+    if(o){
+      const items=Object.entries(S.cart).filter(([,q])=>q>0);
+      const total=items.reduce((s,[n,q])=>s+((f.menu.find(m=>m[0]===n)||[0,0])[1])*q,0);
+      const cnt=items.reduce((s,[,q])=>s+q,0);
+      h+=`<div class="acc-b">${map([{id:f.id,x:f.x,y:f.y,label:f.n,color:f.color}],f.id,140)}
+      <div class="g2" style="margin:10px 0 14px">
+        <button class="btn soft">${ic('nav',15)} Yol tarifi</button>
+        <button class="btn soft">${ic('phone',15)} Ara</button></div>
+      <div class="lbl" style="margin-bottom:8px">Menü · min. ${den(f.min)}</div>`;
+      f.menu.forEach(([n,p])=>{const q=S.cart[n]||0;
+        h+=`<div class="file"><span class="m"><b>${esc(n)}</b><small>${den(p)}</small></span>
+        ${q>0?`<button class="sq" data-act="cart-:${n}" aria-label="Azalt">${ic('minus',14)}</button>
+        <span style="min-width:18px;text-align:center;font-weight:700">${q}</span>`:''}
+        <button class="sq" style="background:${f.color};color:#fff" data-act="cart+:${n}" aria-label="Ekle">${ic('plus',14)}</button></div>`;});
+      if(cnt>0)h+=`<div class="cart">${ic('bag',18)}<b>${cnt} ürün · ${den(total)}</b>
+        <button data-act="order:${f.id}" ${total<f.min?'disabled':''}>${total<f.min?'Min '+den(f.min):'Siparişi ver'}</button></div>`;
+      h+='</div>';}
+    h+='</div>';});
+  return h+'</div>';
+}
+
+function sheet(){
+  let h=`<div class="sheet-in"><div class="pad">
+  <div style="display:flex;align-items:center;gap:10px">
+    <b style="font-size:20px;flex:1">Bildirimler</b>
+    <button class="sq" data-act="sheet" aria-label="Kapat">${ic('x',16)}</button></div>
+  <div class="nrow" style="margin-top:14px;border-radius:18px;padding:14px">
+    <span class="mini" style="background:${C.violet};color:#fff;width:40px;height:40px;border-radius:13px">${ic('cal',18)}</span>
+    <span style="flex:1"><b>Günlük özet</b><small>Her sabah 08:30 · ders, evrak, ilan</small></span>
+    <button class="tg${S.daily?' on':''}" data-act="daily" role="switch" aria-checked="${S.daily}" aria-label="Günlük özet"><i></i></button></div>`;
+  ['Bugün','Dün','2 gün önce'].forEach(g=>{
+    const l=NOTIFS.filter(n=>n.g===g); if(!l.length)return;
+    h+=sec(g,l.length);
+    l.forEach(n=>h+=`<div class="nrow">
+      <span class="mini" style="background:${n.c};color:#fff;width:40px;height:40px;border-radius:13px">${ic(n.i,18)}</span>
+      <span style="flex:1"><b>${esc(n.t)}</b><small>${esc(n.s)}</small></span></div>`);});
+  return h+`<p class="muted" style="text-align:center;margin-top:18px">Demo veri · prototip</p></div></div>`;
+}
+
+/* ================= RENDER ================= */
+const $=id=>document.getElementById(id);
+function render(keepScroll){
+  const sc=$('screen'),y=keepScroll?sc.scrollTop:0;
+  const t=TABS.find(x=>x.k===S.tab);
+  $('top').innerHTML=`<div style="flex:1;min-width:0"><h1>${t.t[0]}</h1><div class="sub">${t.t[1]}</div></div>
+    <button class="bell" data-act="sheet" aria-label="Bildirimler">${ic('bell',18)}<b>2</b></button>`;
+  sc.innerHTML={home,school,islem,rent,food}[S.tab]();
+  $('tabs').innerHTML=TABS.map(x=>`<button class="tab" data-act="go:${x.k}" ${S.tab===x.k?`style="color:${x.c};background:${x.c}14"`:''}>
+    ${ic(x.i,20)}<span>${x.l}</span></button>`).join('');
+  const sh=$('sheet');
+  if(S.sheet){sh.classList.remove('hide');sh.innerHTML=sheet();}else{sh.classList.add('hide');sh.innerHTML='';}
+  sc.scrollTop=y;
+  const fq=$('fq'); if(fq&&S.focusQ){fq.focus();fq.setSelectionRange(fq.value.length,fq.value.length);S.focusQ=false;}
+}
+
+/* ================= OLAYLAR ================= */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  const a=b.dataset.act, i=a.indexOf(':'), k=i<0?a:a.slice(0,i), v=i<0?'':a.slice(i+1);
+  if(k==='go'){S.tab=v;S.uni=S.dept=S.course=S.rent=S.food=S.order=null;S.cart={};}
+  else if(k==='uni'){tog('uni',v);S.dept=S.course=null;}
+  else if(k==='dept'){tog('dept',v);S.course=null;}
+  else if(k==='course')tog('course',v);
+  else if(k==='df')S.dFilter=v;
+  else if(k==='got')S.got[v]=!S.got[v];
+  else if(k==='islem')tog('islem',v);
+  else if(k==='tick')S.ticks[v]=!S.ticks[v];
+  else if(k==='ra'){S.rentArea=v;S.rent=null;}
+  else if(k==='rent')tog('rent',v);
+  else if(k==='fc'){S.foodCat=v;S.food=null;S.cart={};}
+  else if(k==='fclear'){S.foodQ='';S.foodCat='Hepsi';}
+  else if(k==='fqx')S.foodQ='';
+  else if(k==='food'){tog('food',v);S.cart={};}
+  else if(k==='cart+')S.cart[v]=(S.cart[v]||0)+1;
+  else if(k==='cart-')S.cart[v]=Math.max(0,(S.cart[v]||0)-1);
+  else if(k==='order'){const f=FOOD.find(x=>x.id===v);
+    const items=Object.entries(S.cart).filter(([,q])=>q>0);
+    const total=items.reduce((s,[n,q])=>s+((f.menu.find(m=>m[0]===n)||[0,0])[1])*q,0);
+    S.order={r:f,items,total,no:4800+Math.floor(Math.random()*199)};}
+  else if(k==='done'){S.order=null;S.food=null;S.cart={};}
+  else if(k==='sheet')S.sheet=!S.sheet;
+  else if(k==='daily')S.daily=!S.daily;
+  render(k!=='go');
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='fq'){S.foodQ=e.target.value;S.food=null;S.focusQ=true;render(true);}
+});
+render();
+</script>
+</body>
+</html>

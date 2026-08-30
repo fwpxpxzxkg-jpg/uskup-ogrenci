@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Üsküp Öğrenci">
 <title>Üsküp Öğrenci — mobil uygulama prototipi</title>
-<meta name="description" content="Üsküp'te okuyan öğrenciler için mobil uygulama prototipi: ders notu ve sınav arşivi, ikamet kartı işlemleri, kiralık konut ilanları ve Türk mekânlarından sipariş.">
+<meta name="description" content="Üsküp'te okuyan öğrenciler için mobil uygulama prototipi: yeni öğrenci checklist'i, acil durum hattı, öğrenci haritası, evrak merkezi, önemli tarihler, danışman hattı, ders arşivi, konut ve yemek.">
 <meta name="author" content="Deniz Aktaş">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Üsküp Öğrenci — mobil uygulama prototipi">
-<meta property="og:description" content="Ders arşivi, ikamet işlemleri, konut ve yemek — tek ekranda çalışan interaktif prototip.">
+<meta property="og:description" content="Checklist, acil durum, öğrenci haritası, evrak merkezi, geri sayım ve danışman hattı — tek ekranda çalışan interaktif prototip.">
 <meta property="og:url" content="https://fwpxpxzxkg-jpg.github.io/uskup-ogrenci/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://fwpxpxzxkg-jpg.github.io/uskup-ogrenci/">
@@ -137,6 +137,8 @@ svg.map{width:100%;display:block;border-radius:16px}
 .tick:last-of-type{border-bottom:0}
 .check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;flex:0 0 auto}
 .tick span{flex:1;font-size:13.5px;line-height:1.4}
+.tick .check,.tick .badge{flex:0 0 auto}
+.tick .badge{font-size:10.5px}
 .stp{display:flex;gap:11px;padding:9px 0}
 .stp b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 auto}
 .stp span{font-size:13.5px;line-height:1.5;padding-top:3px}
@@ -158,8 +160,78 @@ svg.map{width:100%;display:block;border-radius:16px}
 .cart button{font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;background:var(--yellow);color:var(--night)}
 .empty{background:#fff;border-radius:18px;padding:26px 18px;text-align:center}
 
+/* ---- acil durum ---- */
+.sos{border-radius:20px;padding:15px;color:#fff;background:linear-gradient(125deg,#A50F36 0%,#E11D48 55%,#FF6B3D 100%);
+  box-shadow:0 12px 28px rgba(225,29,72,.3)}
+.sos-h{display:flex;align-items:center;gap:11px}
+.sos-h .ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:0 0 auto}
+.sos-h b{font-size:16.5px;font-weight:800;letter-spacing:.06em}
+.sos-h small{display:block;font-size:11.5px;opacity:.92;margin-top:3px;line-height:1.35}
+.sos .row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.sos .row button{background:rgba(255,255,255,.18);border-radius:13px;padding:10px 4px;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
+.sos .row button small{display:block;font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:700;opacity:.88;
+  letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+.sos .all{width:100%;margin-top:8px;background:#fff;color:#A50F36;border-radius:13px;padding:12px;
+  font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+.dial{display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;
+  box-shadow:0 1px 0 var(--line);width:100%;text-align:left}
+.dial .m{flex:1;min-width:0}
+.dial .m b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.dial .m small{display:block;font-size:11.5px;color:var(--slate);margin-top:2px}
+.dial .n{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;flex:0 0 auto}
+
+/* ---- geri sayım ---- */
+.cd{display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;
+  box-shadow:0 1px 0 var(--line);width:100%;text-align:left}
+.cd .m{flex:1;min-width:0}
+.cd .m b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.cd .m small{display:block;font-size:11.5px;color:var(--slate);margin-top:2px}
+.cd .d{text-align:right;flex:0 0 auto;min-width:44px}
+.cd .d b{display:block;font-size:17px;font-weight:800;line-height:1}
+.cd .d small{font-size:9px;color:var(--slate);letter-spacing:.09em;text-transform:uppercase}
+
+/* ---- deneyimler ---- */
+.vs{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory}
+.vs::-webkit-scrollbar{height:0}
+.v{flex:0 0 234px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;text-align:left;
+  box-shadow:0 2px 0 var(--line),0 8px 20px rgba(23,18,51,.05)}
+.v .th{height:100px;position:relative;display:grid;place-items:center;color:#fff}
+.v .th .pl{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center}
+.v .th .len{position:absolute;right:8px;bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10px;
+  background:rgba(18,14,41,.55);padding:3px 6px;border-radius:7px}
+.v .b{padding:11px 12px 13px}
+.v .b q{display:block;font-size:13px;line-height:1.45;font-style:italic;quotes:'“' '”'}
+.v .b .w{display:flex;align-items:center;gap:8px;margin-top:10px}
+.v .b .w .av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto}
+.v .b .w b{display:block;font-size:12.5px}
+.v .b .w small{display:block;font-size:10.5px;color:var(--slate)}
+.player{border-radius:18px;height:170px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.player .pl{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center}
+
+/* ---- ifadeler ---- */
+.ph{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;box-shadow:0 1px 0 var(--line)}
+.ph b{display:block;font-size:13.5px;font-weight:600}
+.ph i{display:block;font-size:13.5px;font-style:normal;margin-top:3px;color:#3C2E86}
+.ph small{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--slate);margin-top:2px}
+
+/* ---- danışman ---- */
+#fab{position:absolute;right:14px;bottom:76px;z-index:6;display:flex;align-items:center;gap:8px;padding:12px 15px;
+  border-radius:99px;color:#fff;font-size:13.5px;font-weight:700;background:linear-gradient(120deg,#25D366,#0E9F52);
+  box-shadow:0 10px 24px rgba(14,159,82,.42);transition:bottom .22s}
+.msg{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:7px;text-align:left;width:100%;
+  display:flex;align-items:center;gap:10px;box-shadow:0 1px 0 var(--line)}
+.msg span{flex:1;font-size:13.5px;line-height:1.4}
+.wa{background:#E6F7EC;border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center}
+
+/* ---- toast ---- */
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:100px;z-index:30;background:var(--night);color:#fff;
+  padding:11px 16px;border-radius:99px;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);animation:pop .2s ease-out;max-width:86%}
+#toast.hide{display:none}
+
 /* ---- alt menü ---- */
-#tabs{flex:0 0 auto;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+#tabs{flex:0 0 auto;background:#fff;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
   padding:9px 6px calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(23,18,51,.07)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;border-radius:13px;color:#A7A2C8}
 .tab span{font-size:9.5px;font-weight:700}
@@ -183,6 +255,8 @@ svg.map{width:100%;display:block;border-radius:16px}
   <header id="top"></header>
   <main id="screen"></main>
   <nav id="tabs"></nav>
+  <button id="fab" data-act="sh:ask" aria-label="Danışmana sor">💬 Danışmana sor</button>
+  <div id="toast" class="hide"></div>
   <div id="sheet" class="hide"></div>
 </div>
 
@@ -224,13 +298,34 @@ fish:'<path d="M3 12c4-5 12-6 18 0-6 6-14 5-18 0z"/><circle cx="16" cy="11" r="1
 cake:'<path d="M4 20h16v-6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3z"/><path d="M12 8V5M8 8V6M16 8V6"/>',
 soup:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M3 20h18"/><path d="M9 7c0-1 1-1 1-2s-1-1-1-2M14 7c0-1 1-1 1-2s-1-1-1-2"/>',
 sand:'<path d="M4 9 12 4l8 5-8 5z"/><path d="M4 13l8 5 8-5"/>',
-pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+alert:'<path d="M12 3.5 2 20.5h20z"/><path d="M12 10v4.5M12 17.6v.01"/>',
+chat:'<path d="M4 5.5h16v11H9.5L4 20.5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+play:'<path d="M8 5.2v13.6L19 12z"/>',
+bus:'<rect x="4" y="3.5" width="16" height="12.5" rx="2.5"/><path d="M4 10h16M7.5 20v-2M16.5 20v-2"/><path d="M8 13h.01M16 13h.01"/>',
+bank:'<path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8"/><path d="M3 21h18"/>',
+pill:'<rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M12 8v8"/>',
+cart:'<path d="M3 4.5h2.2l2.4 10h9.6l1.8-7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+sim:'<rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M10 18.5h4"/><path d="M9.5 6h5"/>',
+plane:'<path d="M21.5 3.5 3 11l7 3.2L13.2 21z"/><path d="M21.5 3.5 10 14.2"/>',
+flag:'<path d="M5.5 21.5V3"/><path d="M5.5 4h12l-2.6 4.4L17.5 13h-12z"/>',
+mapf:'<path d="M9 4.5 3 6.8v12.7l6-2.3 6 2.3 6-2.3V4.5l-6 2.3z"/><path d="M9 4.5v12.7M15 6.8v12.7"/>',
+cross:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><path d="M12 8v8M8 12h8"/>',
+store:'<path d="M4.5 9.5h15V20h-15z"/><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M9.5 20v-6h5v6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>',
+list:'<path d="M9.5 6.5h11M9.5 12h11M9.5 17.5h11"/><path d="m3 6.5 1.2 1.2 2.3-2.4M3 12l1.2 1.2 2.3-2.4M3 17.5l1.2 1.2 2.3-2.4"/>',
+heart:'<path d="M12 20.5S4 15.5 4 10.2A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 2.2c0 5.3-8 10.3-8 10.3z"/>',
+globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.6 3.2 2.6 14 0 17.2M12 3.4c-2.6 3.2-2.6 14 0 17.2"/>',
+users:'<circle cx="9.5" cy="8" r="3.3"/><path d="M3.5 20c0-3.4 2.7-5.2 6-5.2s6 1.8 6 5.2"/><path d="M16.5 5.2a3.3 3.3 0 0 1 0 5.6M20.5 20c0-2.7-1.1-4.2-2.8-4.9"/>',
+send:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/>'
 };
 const ic=(n,s=20,f='none')=>`<svg viewBox="0 0 24 24" fill="${f}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="${s}" height="${s}">${P[n]||''}</svg>`;
 
 /* ================= VERİ ================= */
-const C={violet:'#6D3BF5',pink:'#FF2E74',green:'#00B87C',orange:'#FF7A18',cyan:'#00B7E0',yellow:'#FFC212'};
-const ME={ad:'Deniz Aktaş',bas:'DA',uni:'UKIM · FINKI',sinif:'2. sınıf',no:'34/2025',mahalle:'Karpoš 3',kalan:34};
+const C={violet:'#6D3BF5',pink:'#FF2E74',green:'#00B87C',orange:'#FF7A18',cyan:'#00B7E0',yellow:'#FFC212',
+  red:'#E11D48',blue:'#2A5BE8',indigo:'#4E5BE8',gold:'#D98D00',slate:'#6B6790'};
+const ME={ad:'Deniz Aktaş',bas:'DA',uni:'UKIM · FINKI',sinif:'2. sınıf',no:'34/2025',mahalle:'Karpoš 3',kartBitis:'2026-10-03'};
+const DANISMAN={ad:'Hakan Yıldırım',bas:'HY',rol:'Öğrenci danışmanı · Üsküp',sure:'Genelde 10 dk içinde yanıtlıyor'};
 
 const UNIS=[
 {id:'ibu',short:'IBU',name:'Uluslararası Balkan Üniversitesi',city:'Üsküp · Aerodrom',color:C.violet,depts:[
@@ -282,12 +377,16 @@ const DOCS=[
 {t:'Terim sözlüğü TR ⇄ MK',k:'not',s:'6 sayfa · 0.4 MB',d:'02.02.2026'}];
 
 const ISLEM=[
+{id:'kayit',t:'Üniversite kaydı',s:'Kabul sonrası · kayıt haftası',color:C.violet,i:'cap',
+ note:'Diploma ve transkript apostilli olmalı; apostili Türkiye’den çıkarken almak zorunda değilsin ama sonradan almak zaman kaybettirir.',
+ docs:['Pasaport + kimlik fotokopisi','Lise diploması (apostilli + yeminli çeviri)','Transkript / not döküm belgesi','Denklik belgesi (нострификација) başvuru dekontu','Biyometrik fotoğraf 4 adet','Kabul mektubu çıktısı','Kayıt harcı dekontu','Sağlık raporu (istenen bölümlerde)'],
+ steps:['Kabul mektubunu indir, harç dekontunu bankadan al.','Evrakları yeminli çevirmene ver, noter onayını yaptır.','Öğrenci işlerine dosyayı teslim et, kayıt formunu doldur.','Öğrenci numaranı ve indeks kartını al.','Ders kaydını (уписен лист) sistemden onayla.']},
 {id:'ilk',t:'İkamet kartı — ilk başvuru',s:'Vizeyle girişten sonra 30 gün içinde',color:C.pink,i:'card',
  note:'İlk kez başvuruyorsan bu listeyi takip et. Tek eksik evrak randevuyu iptal ettirir.',
  docs:['Pasaport + tüm sayfaların fotokopisi','Üniversiteden öğrenci belgesi (потврда за студирање)','Kira sözleşmesi veya yurt belgesi (noter onaylı)','Sağlık sigortası poliçesi','Banka hesap özeti / geçim belgesi','Adli sicil kaydı (apostilli + çeviri)','Biyometrik fotoğraf 3.5 × 4.5 cm','Harç dekontu'],
  steps:['Ev sahibiyle birlikte beyaz karton (адресна пријава) için adres kaydını yaptır.','Evrakları yeminli çevirmene ver, noter onayını al.','İçişleri Bakanlığı Yabancılar Şubesi’nden randevu al.','Randevuda parmak izi ve imza ver.','Kart 15–30 gün içinde hazır olur, SMS gelir.']},
 {id:'uzat',t:'İkamet kartı — uzatma',s:'Bitiş tarihinden 30 gün önce',color:C.violet,i:'stamp',
- note:'Kartın 34 gün sonra doluyor. Uzatmaya şimdi başlaman gerekiyor.',
+ note:'Kartının süresi bir ay içinde doluyor. Uzatmaya şimdi başlaman gerekiyor.',
  docs:['Mevcut ikamet kartı','Yeni dönem öğrenci belgesi','Güncel kira sözleşmesi','Sağlık sigortası yenileme','Harç dekontu'],
  steps:['Üniversiteden güncel öğrenci belgesini al.','Sigortayı yenile, dekontu sakla.','Randevu al, dosyayı teslim et.','Yeni kartı alırken eskisini iade et.']},
 {id:'beyaz',t:'Beyaz karton (бела картичка)',s:'Adres kaydı · ev sahibiyle',color:C.cyan,i:'key',
@@ -307,7 +406,7 @@ const ISLEM=[
  docs:['Pasaport','İkamet kartı','Başvuru formu'],
  steps:['Vergi dairesine (УЈП) git.','Formu doldur ve teslim et.','Numara aynı gün verilir.']}];
 
-const AREAS=[{n:'Čair',x:60,y:20},{n:'Çarşı',x:58,y:30},{n:'Kapištec',x:40,y:30},{n:'Taftalidže',x:30,y:36},
+const AREAS=[{n:'Čair',x:60,y:20},{n:'Çarşı',x:64,y:31},{n:'Kapištec',x:37,y:29},{n:'Taftalidže',x:30,y:36},
 {n:'Debar Maalo',x:45,y:43},{n:'Karpoš',x:26,y:46},{n:'Centar',x:51,y:49},{n:'Aerodrom',x:66,y:70}];
 
 const RENTALS=[
@@ -336,6 +435,89 @@ const FOOD=[
 {id:'f8',n:'Dönerci Mehmet Usta',c:'Döner',i:'sand',color:C.orange,area:'Centar',x:52,y:50,r:4.5,eta:'20–30 dk',min:150,
  menu:[['Et döner dürüm',210],['Tavuk döner dürüm',170],['İskender',450],['Ayran',60]]}];
 
+/* ---- yeni öğrenci checklist ---- */
+const CHECK=[
+{id:'k1',t:'Üniversite kaydı',s:'Öğrenci işleri · kayıt haftası',c:C.violet,i:'cap',go:'islem',
+ d:['Kabul mektubu, pasaport ve apostilli diplomanla öğrenci işlerine git.','Kayıt harcını bankadan yatır, dekontu dosyaya ekle.','Denklik (нострификација) başvurusunu aynı hafta başlat.']},
+{id:'k2',t:'Yurt veya ev',s:'Yurt başvurusu · kiralık ilanlar',c:C.green,i:'bld',go:'rent',
+ d:['Devlet yurdu başvuruları eylül başında kapanıyor.','Ev tutacaksan sözleşme noter onaylı olmalı — ikamet için şart.','Depozito genelde 1 kira; faturaların dahil olup olmadığını yaz.']},
+{id:'k3',t:'SIM kart',s:'A1 · Telekom · Lycamobile',c:C.cyan,i:'sim',
+ d:['Pasaportla 10 dakikada açılıyor, ikamet kartı gerekmiyor.','Öğrenci paketleri 300–500 ден/ay.','Numaranı üniversiteye ve bankaya kaydettir.']},
+{id:'k4',t:'Banka hesabı',s:'Halkbank · Komercijalna · Stopanska',c:C.orange,i:'wallet',
+ d:['Pasaport + öğrenci belgesi yeterli.','Hesap özeti ikamet başvurusunda geçim belgesi yerine geçiyor.','Kart 3–5 iş gününde şubeye geliyor.']},
+{id:'k5',t:'Oturum (ikamet) işlemleri',s:'Girişten sonra 30 gün içinde',c:C.pink,i:'stamp',go:'islem',
+ d:['Önce ev sahibiyle beyaz karton (адресна пријава) yaptır.','Evrakları çevirtip notere onaylat, sonra randevu al.','Kart 15–30 günde hazır oluyor, SMS geliyor.']},
+{id:'k6',t:'Sağlık sigortası',s:'Yıllık öğrenci poliçesi',c:C.green,i:'shield',go:'islem',
+ d:['İkamet başvurusunda zorunlu.','Öğrenci paketleri normal poliçeden ucuz.','Poliçeyi başvuru tarihinden önce başlat.']},
+{id:'k7',t:'Ulaşım kartı',s:'JSP Skopje · öğrenci indirimi',c:C.indigo,i:'bus',
+ d:['JSP gişesinden öğrenci belgesi ve fotoğrafla çıkarılıyor.','Aylık öğrenci abonesi ~600 ден.','Kart olmadan otobüste tam ücret ödersin.']},
+{id:'k8',t:'Üniversite öğrenci kartı',s:'İndeks / kampüs kartı',c:C.violet,i:'card',
+ d:['Kayıttan sonra öğrenci işlerinden alınır.','Kütüphane, yemekhane ve sınav girişinde gerekli.','Kaybedersen harç ödeyip yenisini çıkarırsın.']},
+{id:'k9',t:'Makedonca / İngilizce ifadeler',s:'Günlük 12 kalıp · okunuşuyla',c:C.gold,i:'globe',
+ ph:[['Merhaba','Здраво','Zdravo','Hello'],['Teşekkürler','Благодарам','Blagodaram','Thank you'],
+ ['Ne kadar?','Колку чини?','Kolku çini?','How much?'],['Anlamıyorum','Не разбирам','Ne razbiram','I don’t understand'],
+ ['İngilizce biliyor musunuz?','Зборувате ли англиски?','Zboruvate li angliski?','Do you speak English?'],
+ ['Yardım edin!','Помош!','Pomoş!','Help!'],['Eczane nerede?','Каде е аптека?','Kade e apteka?','Where is a pharmacy?'],
+ ['Öğrenciyim','Јас сум студент','Yas sum student','I am a student'],
+ ['Hesap lütfen','Сметка, ве молам','Smetka, ve molam','The bill, please'],
+ ['Bir bilet lütfen','Еден билет, ве молам','Eden bilet, ve molam','One ticket, please'],
+ ['Doktora gitmem gerek','Треба да одам на лекар','Treba da odam na lekar','I need to see a doctor'],
+ ['Adresim…','Мојата адреса е…','Moyata adresa e…','My address is…']]}];
+
+/* ---- acil durum ---- */
+const EMERG=[
+{n:'112',k:'Acil',t:'Tek acil numara',s:'Ambulans · polis · itfaiye tek hat',c:C.red,i:'alert'},
+{n:'194',k:'Ambulans',t:'Ambulans',s:'Итна медицинска помош',c:C.red,i:'heart'},
+{n:'192',k:'Polis',t:'Polis',s:'Полиција',c:C.blue,i:'shield'},
+{n:'193',k:'İtfaiye',t:'İtfaiye',s:'Пожарна',c:C.orange,i:'flame'},
+{n:'Acil servis',t:'Klinik Merkezi “Majka Tereza”',s:'24 saat acil · Vodnjanska, Centar',c:C.green,i:'cross'},
+{n:'Konsolosluk',t:'T.C. Üsküp Büyükelçiliği',s:'Pasaport, vekâlet, acil konsolosluk işlemleri',c:C.red,i:'flag'},
+{n:'+90 312 292 29 29',t:'Konsolosluk Çağrı Merkezi',s:'T.C. Dışişleri · 7/24 Türkçe destek',c:C.pink,i:'phone'},
+{n:'Danışman',t:'Danışmanlık acil hattı',s:'WhatsApp · 08.00–24.00',c:C.violet,i:'chat'}];
+
+/* ---- önemli tarihler ---- */
+const DATES=[
+{t:'Yurt başvurusu son gün',s:'Goce Delčev yurdu · online form',d:'2026-09-05',c:C.pink,i:'bed'},
+{t:'Bağımsızlık Günü — resmî tatil',s:'Kurumlar, bankalar ve çoğu market kapalı',d:'2026-09-08',c:C.gold,i:'sun'},
+{t:'Üniversite kayıt son gün',s:'Evrak aslı + yeminli çeviri',d:'2026-09-15',c:C.violet,i:'cap'},
+{t:'Ders başlangıcı',s:'Güz dönemi ilk hafta',d:'2026-09-28',c:C.cyan,i:'book'},
+{t:'İkamet kartı bitiş',s:'Uzatmaya 30 gün önce başla',d:'2026-10-03',c:C.red,i:'card'},
+{t:'Kolokvium I (vize) haftası',s:'FINKI · 9–13 Kasım',d:'2026-11-09',c:C.green,i:'pen'}];
+
+const HOLI=[
+{d:'2026-09-08',t:'Bağımsızlık Günü',s:'Kamu kurumları ve bankalar kapalı'},
+{d:'2026-10-11',t:'Milli Ayaklanma Günü',s:'Kurumlar kapalı · marketler kısa mesai'},
+{d:'2026-10-23',t:'Devrim Mücadelesi Günü',s:'Resmî kurumlar kapalı'},
+{d:'2026-12-08',t:'Aziz Kliment Ohridski Günü',s:'Üniversiteler ve okullar tatil'},
+{d:'2027-01-01',t:'Yeni Yıl',s:'1–2 Ocak · marketlerin çoğu kapalı'},
+{d:'2027-01-07',t:'Ortodoks Noel',s:'Market ve kafelerin çoğu kapalı'},
+{d:'2027-05-01',t:'İşçi Bayramı',s:'Toplu taşıma seyrek çalışıyor'},
+{d:'2027-05-24',t:'Aziz Kiril ve Metodi Günü',s:'Eğitim kurumları tatil'}];
+
+/* ---- öğrenci deneyimleri ---- */
+const VOICES=[
+{id:'v1',ad:'Elif Y.',bas:'EY',uni:'UKIM · Tıp Fakültesi',yil:'3. sınıf',c:C.pink,len:'1:48',
+ q:'Üsküp’e ilk geldiğimde en çok ikamet evraklarında zorlandım.',
+ full:'Beyaz kartonu ev sahibiyle birlikte yapmak gerektiğini kimse söylemedi; iki randevu kaçırdım. Yeni gelen arkadaşlara tavsiyem: eve bakarken ev sahibine “ikamet için karakola benimle gelir misiniz” diye sormak. Gelmeyecekse o evi tutmayın.'},
+{id:'v2',ad:'Mert K.',bas:'MK',uni:'IBU · Bilgisayar Müh.',yil:'2. sınıf',c:C.violet,len:'2:12',
+ q:'Ev bulurken keşke sözleşmenin noter onaylı olması gerektiğini bilseydim.',
+ full:'İlk evi ucuz diye elden anlaşmayla tuttum, sözleşme yoktu. İkamet başvurusunda dosyam geri döndü, taşınmak zorunda kaldım. Fiyattan önce sözleşmeye ve faturaların dahil olup olmadığına bakın.'},
+{id:'v3',ad:'Zeynep A.',bas:'ZA',uni:'UKIM · FINKI',yil:'4. sınıf',c:C.cyan,len:'1:26',
+ q:'Derslerin çoğu Makedonca; ilk dönem terim sözlüğü hayat kurtardı.',
+ full:'Kolokvium soruları Makedonca geliyor. Ben ilk dönem her dersin terimlerini iki dilli bir listeye yazdım, sonra bölüm arkadaşlarımla paylaştık. Uygulamadaki arşivde o listeler var, mutlaka indirin.'},
+{id:'v4',ad:'Burak S.',bas:'BS',uni:'UGD · Diş Hekimliği',yil:'2. sınıf',c:C.green,len:'2:40',
+ q:'Tıp/diş okumak isteyenlere tavsiyem: yurt ve ulaşımı önceden planlayın.',
+ full:'Fakülte Ştip’te, ben ilk yıl Üsküp’te kaldım ve her hafta yolda 6 saat harcadım. Bölüm hangi şehirdeyse kaydı yaptırmadan önce yurdu ve otobüs saatlerini araştırın; ikinci yıl taşındım, her şey değişti.'}];
+
+/* ---- danışmana hazır sorular ---- */
+const ASK={
+home:['Üsküp’e ilk gelişimde neleri hangi sırayla yapmalıyım?','Bu ay içinde kaçırmamam gereken tarihler neler?'],
+school:['Bu bölümün Türkiye’deki denklik durumu hakkında bilgi almak istiyorum.','Bölümün ders dili Makedonca mı, İngilizce mi?','Yatay geçiş için hangi belgeler gerekiyor?'],
+islem:['İkamet kartı uzatma randevusunu nasıl alırım?','Ev sahibim beyaz karton için karakola gelmiyor, ne yapabilirim?','Apostil işlemini Türkiye’den yaptırmadım, burada çözülür mü?'],
+harita:['Kampüse yakın güvenli mahalleler hangileri?','Anlaşmalı hastane ve eczaneler nerede?'],
+rent:['Bu ilan için ev sahibiyle görüşme ayarlayabilir misiniz?','Sözleşmenin noter onayını siz mi yapıyorsunuz?'],
+food:['Öğrenci indirimi olan mekânlar hangileri?','Helal sertifikalı restoranları listeleyebilir misiniz?']};
+
 const NOTIFS=[
 {g:'Bugün',t:'Günaydın Deniz — bugün 2 dersin var',s:'İşletim Sistemleri 10:00 · Algoritmalar 14:00',c:C.cyan,i:'cal'},
 {g:'Bugün',t:'İkamet kartın 34 gün sonra doluyor',s:'Uzatma evrak listesini aç',c:C.pink,i:'clock'},
@@ -343,18 +525,80 @@ const NOTIFS=[
 {g:'Dün',t:'Karpoš’ta yeni kiralık ilan',s:'1+1 eşyalı · 260 € · Vardar Emlak',c:C.green,i:'bld'},
 {g:'2 gün önce',t:'Çarşı Kebap Evi siparişin teslim edildi',s:'Sipariş #4821 · 540 ден',c:C.orange,i:'check'}];
 
+/* ---- öğrenci Üsküp'ü haritası ---- */
+const CATS=[
+{id:'uni',l:'Üniversiteler',i:'cap',c:C.violet,p:[
+ {n:'UKIM — FINKI',s:'Bilgisayar Bilimleri · Karpoš',x:32,y:42},
+ {n:'UKIM — Rektörlük',s:'Öğrenci işleri · Centar',x:47,y:50},
+ {n:'UKIM — Tıp Fakültesi',s:'Vodnjanska · Centar',x:48,y:53},
+ {n:'IBU',s:'Uluslararası Balkan Ü. · Aerodrom',x:66,y:66},
+ {n:'UKIM — FEIT',s:'Elektroteknik · Karpoš',x:34,y:46}]},
+{id:'yurt',l:'Yurtlar',i:'bed',c:C.pink,p:[
+ {n:'Goce Delčev Öğrenci Yurdu',s:'Devlet yurdu · başvuru eylülde',x:54,y:38},
+ {n:'Stiv Naumov Yurdu',s:'Devlet yurdu · Aerodrom',x:62,y:60},
+ {n:'Özel öğrenci rezidansı',s:'Karpoš · aylık paket',x:27,y:44}]},
+{id:'hast',l:'Hastaneler',i:'cross',c:C.red,p:[
+ {n:'Klinik Merkezi “Majka Tereza”',s:'24 saat acil servis · Vodnjanska',x:46,y:54},
+ {n:'Şehir Hastanesi 8 Septemvri',s:'Genel poliklinik',x:36,y:58},
+ {n:'Acıbadem Sistina',s:'Özel hastane · Türkçe destek',x:40,y:61}]},
+{id:'ecz',l:'Eczaneler',i:'pill',c:C.green,p:[
+ {n:'24 saat eczane — Centar',s:'Gece nöbetçi',x:52,y:47},
+ {n:'Eczane — Karpoš 3',s:'08.00–22.00',x:28,y:45},
+ {n:'Eczane — Eski Çarşı',s:'08.00–21.00',x:58,y:28}]},
+{id:'mrk',l:'Marketler',i:'cart',c:C.orange,p:[
+ {n:'Ramstore Skopje',s:'AVM + market · Türk zinciri',x:44,y:52},
+ {n:'Vero Centar',s:'Büyük market',x:50,y:45},
+ {n:'Tinex Karpoš',s:'Mahalle marketi',x:27,y:47},
+ {n:'KAM Aerodrom',s:'Ekonomik market',x:65,y:68}]},
+{id:'kafe',l:'Öğrenci kafeleri',i:'cup',c:C.gold,p:[
+ {n:'Debar Maalo kafeleri',s:'Ders çalışmaya uygun · wifi',x:45,y:42},
+ {n:'Çarşı çayhaneleri',s:'Türk kahvesi · uygun fiyat',x:59,y:29},
+ {n:'Kapištec kafeleri',s:'Kampüse yürüme mesafesi',x:41,y:31}]},
+{id:'rest',l:'Uygun restoranlar',i:'food',c:C.pink,p:[]},
+{id:'bus',l:'Otobüs durakları',i:'bus',c:C.cyan,p:[
+ {n:'Rekord',s:'Hat 22 · 25 · Karpoš',x:33,y:44},
+ {n:'Univerzalna Sala',s:'Merkez aktarma',x:47,y:46},
+ {n:'Otogar / Tren Garı',s:'Şehirlerarası + havalimanı servisi',x:56,y:55},
+ {n:'Bit Pazar',s:'Çarşı yönü',x:59,y:25}]},
+{id:'bank',l:'Bankalar',i:'bank',c:C.blue,p:[
+ {n:'Halkbank AD Skopje',s:'Türkçe hizmet · öğrenci hesabı',x:51,y:46},
+ {n:'Komercijalna Banka',s:'Ana şube · Centar',x:50,y:50},
+ {n:'Stopanska Banka',s:'Kart başvurusu',x:49,y:47},
+ {n:'NLB Banka',s:'Döviz hesabı',x:53,y:48}]},
+{id:'gsm',l:'GSM mağazaları',i:'sim',c:C.indigo,p:[
+ {n:'A1 Makedonija',s:'Pasaportla hat açılıyor',x:52,y:44},
+ {n:'Telekom (MT)',s:'Öğrenci paketleri',x:50,y:46},
+ {n:'Lycamobile bayi',s:'Ön ödemeli · Çarşı',x:58,y:31}]},
+{id:'hava',l:'Havalimanı',i:'plane',c:C.slate,p:[
+ {n:'Skopje Uluslararası Havalimanı',s:'Merkeze 21 km · Vardar Ekspres servisi',x:88,y:71},
+ {n:'Havalimanı servis durağı',s:'Otogar önü · 30 dk’da bir',x:56,y:56}]},
+{id:'trk',l:'Türk kurumları',i:'flag',c:C.red,p:[
+ {n:'T.C. Üsküp Büyükelçiliği',s:'Konsolosluk şubesi · pasaport, vekâlet',x:43,y:50},
+ {n:'Eğitim Müşavirliği',s:'Denklik, burs ve öğrenci işleri danışma',x:44,y:48},
+ {n:'Yunus Emre Enstitüsü',s:'Makedonca/Türkçe kursları · kültür',x:57,y:32},
+ {n:'TİKA Program Koordinatörlüğü',s:'Proje ve iş birliği',x:55,y:34},
+ {n:'Türk Hava Yolları ofisi',s:'Öğrenci bileti işlemleri',x:52,y:43}]}];
+CATS.find(c=>c.id==='rest').p=FOOD.map(f=>({n:f.n,s:f.c+' · '+f.area+' · '+f.eta,x:f.x,y:f.y}));
+
 const TABS=[
 {k:'home',i:'home',l:'Ana sayfa',c:C.violet,t:['Merhaba Deniz','Üsküp öğrenci rehberi']},
+{k:'islem',i:'list',l:'Başla',c:C.cyan,t:['Başla','Checklist · evrak · ikamet']},
+{k:'harita',i:'mapf',l:'Harita',c:C.indigo,t:['Öğrenci Üsküp’ü','Kampüs · sağlık · market · kurum']},
 {k:'school',i:'cap',l:'Okul',c:C.pink,t:['Üniversiteler','Ders notu · sınav arşivi']},
-{k:'islem',i:'card',l:'İşlemler',c:C.cyan,t:['İşlemler','İkamet · beyaz karton · sigorta']},
 {k:'rent',i:'bld',l:'Konut',c:C.green,t:['Konut','Kiralık ilan · emlak iletişim']},
 {k:'food',i:'food',l:'Yemek',c:C.orange,t:['Yemek','Türk mekânları · sipariş']}];
 
 /* ================= DURUM ================= */
 const S={tab:'home',uni:null,dept:null,course:null,dFilter:'hepsi',got:{},
-  islem:'uzat',ticks:{},rentArea:'Hepsi',rent:null,
-  foodQ:'',foodCat:'Hepsi',food:null,cart:{},order:null,sheet:false,daily:true};
+  islem:null,ticks:{},rentArea:'Hepsi',rent:null,
+  foodQ:'',foodCat:'Hepsi',food:null,cart:{},order:null,sheet:null,daily:true,
+  check:{},checkOpen:null,mapCat:'uni',mapSel:null,holi:false,voice:null,toast:''};
 const den=n=>n.toLocaleString('mk-MK')+' ден';
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const gun=iso=>Math.round((new Date(iso+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+const fd=iso=>{const d=new Date(iso+'T00:00:00');return d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear();};
+const kalan=()=>Math.max(0,gun(ME.kartBitis));
+const cDone=()=>CHECK.filter(c=>S.check[c.id]).length;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tog=(k,v)=>{S[k]=S[k]===v?null:v;};
 
@@ -384,9 +628,31 @@ const accH=(color,icon,title,sub,extra,right,open,act)=>
    ${right||''}<span class="chev${open?' open':''}">${ic('chev',19)}</span></button>`;
 
 /* ================= EKRANLAR ================= */
+function sosCard(){
+  return `<div class="sos">
+  <div class="sos-h"><span class="ic">${ic('alert',22)}</span>
+    <span style="flex:1"><b>ACİL DURUM</b>
+    <small>Tek dokunuşla ambulans, polis, itfaiye ve konsolosluk</small></span></div>
+  <div class="row">
+    ${EMERG.slice(0,3).map(e=>`<button data-act="tel:${e.n}">${e.n}<small>${esc(e.k)}</small></button>`).join('')}
+  </div>
+  <button class="all" data-act="sh:sos">${ic('phone',15)} Tüm acil numaralar ve kurumlar</button></div>`;
+}
+function dateRow(x,btn){
+  const g=gun(x.d);
+  return `<${btn?'button':'div'} class="cd"${btn?` data-act="${btn}"`:''}>
+    <span class="mini" style="background:${x.c}1F;color:${x.c}">${ic(x.i,16)}</span>
+    <span class="m"><b>${esc(x.t)}</b><small>${esc(x.s)} · ${fd(x.d)}</small></span>
+    <span class="d"><b style="color:${g<=7?C.red:x.c}">${g<0?'—':g}</b><small>${g<0?'geçti':g===0?'bugün':'gün'}</small></span>
+  </${btn?'button':'div'}>`;
+}
 function home(){
-  const pts=[...FOOD.slice(0,4).map(f=>({id:f.id,x:f.x,y:f.y,label:f.n,color:C.orange})),
-             ...RENTALS.slice(0,3).map(r=>({id:r.id,x:r.x,y:r.y,label:r.area,color:C.green}))];
+  const up=DATES.filter(d=>gun(d.d)>=0).sort((a,b)=>a.d<b.d?-1:1);
+  const dn=cDone(),nx=CHECK.filter(c=>!S.check[c.id]).slice(0,3);
+  const pts=[...CATS.find(c=>c.id==='uni').p.slice(0,3).map((p,i)=>({id:'u'+i,x:p.x,y:p.y,label:p.n,color:C.violet})),
+             ...CATS.find(c=>c.id==='hast').p.slice(0,2).map((p,i)=>({id:'h'+i,x:p.x,y:p.y,label:p.n,color:C.red})),
+             ...CATS.find(c=>c.id==='trk').p.slice(0,3).map((p,i)=>({id:'t'+i,x:p.x,y:p.y,label:p.n,color:C.pink})),
+             ...CATS.find(c=>c.id==='mrk').p.slice(0,2).map((p,i)=>({id:'m'+i,x:p.x,y:p.y,label:p.n,color:C.orange}))];
   return `<div class="pad">
   <div class="hero">
     <div style="display:flex;gap:13px;align-items:center;position:relative">
@@ -398,22 +664,78 @@ function home(){
       </div><span style="color:${C.yellow}">${ic('sprk',18)}</span>
     </div>
     <div class="grid">
-      <div class="g"><b>${ME.kalan}</b><small>gün · kart</small></div>
-      <div class="g"><b>12</b><small>PDF kayıtlı</small></div>
-      <div class="g"><b>4</b><small>gün · sınav</small></div>
+      <div class="g"><b>${dn}/${CHECK.length}</b><small>checklist</small></div>
+      <div class="g"><b>${kalan()}</b><small>gün · kart</small></div>
+      <div class="g"><b>${up.length?gun(up[0].d):'—'}</b><small>gün · ${up.length?esc(up[0].t.split(' ')[0].toLowerCase()):'—'}</small></div>
     </div>
   </div>
-  ${sec('Bugün','28.08')}
-  <div class="acc">${accH(C.pink,'clock','İkamet kartın 34 gün sonra doluyor','Uzatma evraklarını aç','','',false,'go:islem')}</div>
-  <div class="acc">${accH(C.violet,'book','İşletim Sistemleri — bütünleme','4 gün kaldı · tekrar %72','','',false,'go:school')}</div>
-  ${sec('Bölümler','4')}
-  <div class="qg">${TABS.slice(1).map(t=>{
-    const n=t.k==='school'?'4 üniversite':t.k==='islem'?ISLEM.length+' işlem rehberi':t.k==='rent'?RENTALS.length+' ilan':FOOD.length+' mekân';
-    return `<button class="q" style="background:${t.c}" data-act="go:${t.k}">
+  <div style="margin-top:14px">${sosCard()}</div>
+
+  ${sec('Yeni öğrenci checklist',dn+'/'+CHECK.length)}
+  <div class="acc" style="padding:15px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <span class="ic" style="width:44px;height:44px;border-radius:14px;background:${C.cyan};color:#fff;display:grid;place-items:center;flex:0 0 auto">${ic('list',20)}</span>
+      <span style="flex:1"><b style="font-size:15.5px">İlk 30 günde yapılacaklar</b>
+      <small style="display:block;font-size:12px;color:var(--slate);margin-top:2px">${dn?dn+' adım tamam · '+(CHECK.length-dn)+' adım kaldı':'Henüz başlamadın — sırayla ilerle'}</small></span>
+    </div>
+    <div class="bar" style="margin:13px 0 12px"><i style="width:${dn/CHECK.length*100}%;background:${C.cyan}"></i></div>
+    ${nx.map(c=>`<button class="tick" data-act="ck:${c.id}" role="checkbox" aria-checked="false">
+      <span class="check"></span><span>${esc(c.t)}</span>
+      <span class="badge" style="background:${c.c}1A;color:${c.c}">${esc(c.s.split(' · ')[0])}</span></button>`).join('')}
+    <button class="btn" style="background:${C.cyan};margin-top:12px" data-act="go:islem">${ic('list',15)} Checklist’i ve evrakları aç</button>
+  </div>
+
+  ${sec('Önemli tarihler','geri sayım')}
+  ${up.slice(0,3).map(x=>dateRow(x)).join('')}
+  <div class="acc" style="margin-top:2px">
+    ${accH(C.gold,'sun','Resmî tatil takvimi','Kurumlar ve marketler kapalı olabilir','',`<span class="badge" style="background:${C.gold}1A;color:#A06A00">${HOLI.length}</span>`,S.holi,'holi')}
+    ${S.holi?`<div class="acc-b">
+      ${HOLI.map(h=>`<div class="file"><span class="mini" style="background:${C.gold}1F;color:${C.gold}">${ic('cal',15)}</span>
+        <span class="m"><b>${esc(h.t)}</b><small>${esc(h.s)}</small></span>
+        <span class="badge" style="background:var(--bg);color:var(--slate)">${fd(h.d)}</span></div>`).join('')}
+      <p class="muted">Ramazan Bayramı ve Ortodoks Paskalya değişken tarihlidir; yaklaşınca bildirim gönderilir.</p></div>`:''}
+  </div>
+
+  ${sec('Bölümler',TABS.length-1)}
+  <div class="qg">${TABS.slice(1).map((t,i)=>{
+    const n=t.k==='school'?UNIS.length+' üniversite':t.k==='islem'?CHECK.length+' adım · '+ISLEM.length+' rehber':
+      t.k==='harita'?CATS.length+' kategori':t.k==='rent'?RENTALS.length+' ilan':FOOD.length+' mekân';
+    return `<button class="q" style="background:${t.c}${i===TABS.length-2?';grid-column:span 2':''}" data-act="go:${t.k}">
       <span class="ic">${ic(t.i,19)}</span><span><b>${t.l}</b><small>${n}</small></span></button>`;}).join('')}</div>
-  ${sec('Haritada','Üsküp')}
-  ${map(pts,null,185)}
-  <p class="muted" style="text-align:center;margin-top:10px">Turuncu = yemek · yeşil = kiralık</p></div>`;
+
+  ${sec('Öğrenci deneyimleri',VOICES.length)}
+  <div class="vs">${VOICES.map(v=>`<button class="v" data-act="vc:${v.id}">
+    <span class="th" style="background:linear-gradient(135deg,${v.c},#171233)">
+      <span class="pl">${ic('play',18,'currentColor')}</span><span class="len">${v.len}</span></span>
+    <span class="b"><q>${esc(v.q)}</q>
+      <span class="w"><span class="av" style="background:${v.c}">${v.bas}</span>
+      <span><b>${esc(v.ad)}</b><small>${esc(v.uni)} · ${v.yil}</small></span></span></span></button>`).join('')}</div>
+
+  ${sec('Öğrenci Üsküp’ü','harita')}
+  ${map(pts,null,190)}
+  <div class="g2" style="margin-top:10px">
+    <button class="btn" style="background:${C.indigo}" data-act="go:harita">${ic('mapf',15)} Haritayı aç</button>
+    <button class="btn soft" data-act="sh:ask">${ic('chat',15)} Danışmana sor</button></div>
+  <p class="muted" style="text-align:center;margin-top:10px">Mor = üniversite · kırmızı = sağlık · pembe = Türk kurumu · turuncu = market</p></div>`;
+}
+
+function harita(){
+  const cat=CATS.find(c=>c.id===S.mapCat)||CATS[0];
+  let h=`<div class="pad"><p class="muted">Kategoriye dokun, haritada işaretlensin. Yeni gelen bir öğrencinin ilk hafta ihtiyacı olan her yer burada.</p>
+  <div class="pills" style="margin-top:11px">`;
+  CATS.forEach(c=>h+=`<button class="pill${S.mapCat===c.id?' on':''}" ${S.mapCat===c.id?`style="background:${c.c}"`:''} data-act="mc:${c.id}">${esc(c.l)}</button>`);
+  h+=`</div><div style="margin-top:12px">${map(cat.p.map((p,i)=>({id:cat.id+i,x:p.x,y:p.y,label:p.n,color:cat.c})),S.mapSel,235)}</div>
+  ${sec(cat.l,cat.p.length)}`;
+  cat.p.forEach((p,i)=>{
+    const id=cat.id+i,o=S.mapSel===id;
+    h+=`<div class="acc">${accH(cat.c,cat.i,p.n,p.s,'','',o,'ms:'+id)}`;
+    if(o)h+=`<div class="acc-b">${map([{id,x:p.x,y:p.y,label:p.n,color:cat.c}],id,150)}
+      <div class="g2" style="margin-top:10px">
+        <button class="btn" style="background:${cat.c}" data-act="soon">${ic('nav',15)} Yol tarifi</button>
+        <button class="btn soft" data-act="${cat.id==='rest'?'go:food':'soon'}">${cat.id==='rest'?ic('food',15)+' Menüyü aç':ic('phone',15)+' Ara'}</button></div></div>`;
+    h+='</div>';});
+  if(cat.id==='trk')h+=`<p class="muted" style="margin-top:6px">Kurum adres ve iletişim bilgileri resmî kurum sayfalarından güncellenir; Eğitim Müşavirliği denklik ve burs sorularında ilk başvuru noktasıdır.</p>`;
+  return h+'</div>';
 }
 
 function school(){
@@ -455,7 +777,41 @@ function school(){
 }
 
 function islem(){
-  let h=`<div class="pad"><p class="muted">Her işlem ayrı bir rehber. Dokun, evrak listesi ve sıra açılsın.</p>${sec('İşlem rehberleri',ISLEM.length)}`;
+  const dn=cDone();
+  const tot=ISLEM.reduce((s,x)=>s+x.docs.length,0);
+  const rdy=ISLEM.reduce((s,x)=>s+x.docs.filter((_,i)=>S.ticks[x.id+i]).length,0);
+  let h=`<div class="pad">
+  <p class="muted">Üsküp’e yeni geldiysen yukarıdan başla. Her adımı işaretledikçe ilerlemen kaydedilir.</p>
+  ${sec('Yeni öğrenci checklist',dn+'/'+CHECK.length)}
+  <div class="bar" style="margin:0 0 12px"><i style="width:${dn/CHECK.length*100}%;background:${C.cyan}"></i></div>`;
+  CHECK.forEach(c=>{
+    const done=!!S.check[c.id],o=S.checkOpen===c.id;
+    const right=`<span class="badge" style="background:${done?C.green:'#EEEBFA'};color:${done?'#fff':'var(--slate)'}">${done?'Tamam':'Bekliyor'}</span>`;
+    h+=`<div class="acc"><div style="display:flex;align-items:center">
+      <button class="check" data-act="ck:${c.id}" role="checkbox" aria-checked="${done}" aria-label="${esc(c.t)} tamamlandı"
+        style="margin-left:15px;width:26px;height:26px;${done?`background:${C.green};border-color:${C.green};color:#fff`:''}">${done?ic('check',15):''}</button>
+      <span style="flex:1;min-width:0">${accH(c.c,c.i,c.t,c.s,'',right,o,'co:'+c.id)}</span></div>`;
+    if(o){
+      h+=`<div class="acc-b">`;
+      if(c.d)c.d.forEach((x,i)=>h+=`<div class="stp"><b style="background:${c.c}">${i+1}</b><span>${esc(x)}</span></div>`);
+      if(c.ph){
+        h+=`<p class="muted" style="margin-bottom:10px">Kasada, eczanede ve karakolda en çok işine yarayan kalıplar. Okunuşları Türkçe harflerle yazılı.</p>`;
+        c.ph.forEach(([tr,mk,ok,en])=>h+=`<div class="ph"><b>${esc(tr)}</b><i>${esc(mk)}</i><small>${esc(ok)} · ${esc(en)}</small></div>`);
+      }
+      h+=`<div class="g2" style="margin-top:12px">
+        ${c.go?`<button class="btn" style="background:${c.c}" data-act="go:${c.go}">${ic('nav',15)} Rehberi aç</button>`:
+          `<button class="btn" style="background:${c.c}" data-act="ck:${c.id}">${ic('check',15)} ${done?'İşareti kaldır':'Tamamlandı'}</button>`}
+        <button class="btn soft" data-act="sh:ask">${ic('chat',15)} Danışmana sor</button></div></div>`;}
+    h+='</div>';});
+
+  h+=`${sec('Evrak merkezi',rdy+'/'+tot)}
+  <div class="acc" style="padding:15px;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <span class="ic" style="width:44px;height:44px;border-radius:14px;background:${C.violet};color:#fff;display:grid;place-items:center;flex:0 0 auto">${ic('file',20)}</span>
+      <span style="flex:1"><b style="font-size:15.5px">${rdy} evrak hazır · ${tot-rdy} eksik</b>
+      <small style="display:block;font-size:12px;color:var(--slate);margin-top:2px">Her işlem için ayrı liste. Tek eksik evrak randevuyu iptal ettirir.</small></span></div>
+    <div class="bar" style="margin-top:13px"><i style="width:${rdy/tot*100}%;background:${C.violet}"></i></div>
+  </div>`;
   ISLEM.forEach(s=>{
     const o=S.islem===s.id,done=s.docs.filter((_,i)=>S.ticks[s.id+i]).length;
     const right=`<span class="badge" style="background:${s.color}1A;color:${s.color}">${done}/${s.docs.length}</span>`;
@@ -572,11 +928,73 @@ function food(){
   return h+'</div>';
 }
 
+const shHead=t=>`<div style="display:flex;align-items:center;gap:10px">
+  <b style="font-size:20px;flex:1">${t}</b>
+  <button class="sq" data-act="shx" aria-label="Kapat">${ic('x',16)}</button></div>`;
+
+function sosSheet(){
+  return `<div class="sheet-in"><div class="pad">${shHead('🆘 Acil durum')}
+  <p class="muted" style="margin-top:10px">Kuzey Makedonya’da tek acil numara <b>112</b>. Operatör İngilizce yanıt veriyor; Türkçe destek için konsolosluk çağrı merkezini ara.</p>
+  ${sec('Acil hatlar',4)}
+  ${EMERG.slice(0,4).map(e=>`<button class="dial" data-act="tel:${e.n}">
+    <span class="mini" style="background:${e.c};color:#fff;width:40px;height:40px;border-radius:13px">${ic(e.i,18)}</span>
+    <span class="m"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span>
+    <span class="n" style="color:${e.c}">${esc(e.n)}</span></button>`).join('')}
+  ${sec('Kurumlar',4)}
+  ${EMERG.slice(4).map(e=>`<button class="dial" data-act="${e.i==='chat'?'sh:ask':'tel:'+e.n}">
+    <span class="mini" style="background:${e.c};color:#fff;width:40px;height:40px;border-radius:13px">${ic(e.i,18)}</span>
+    <span class="m"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span>
+    <span class="sq">${ic(e.i==='chat'?'chat':'phone',15)}</span></button>`).join('')}
+  ${sec('Aileme haber ver','')}
+  <button class="btn" style="background:${C.violet}" data-act="soon">${ic('send',15)} Konumumu ve durumumu aileme gönder</button>
+  <p class="muted" style="margin-top:10px">Kayıtlı kişi: Anne · +90 5•• ••• •• 47. Konum, en yakın hastane ve konsolosluk bilgisiyle birlikte gönderilir.</p>
+  <p class="muted" style="text-align:center;margin-top:14px">112 · 192 · 193 · 194 Kuzey Makedonya resmî acil hatlarıdır. Kurum numaraları resmî sayfalardan güncellenir.</p></div></div>`;
+}
+
+function askSheet(){
+  const q=[...(ASK[S.tab]||[]),'Başka bir konuda soru sormak istiyorum.'];
+  return `<div class="sheet-in"><div class="pad">${shHead('Danışmana sor')}
+  <div class="wa" style="margin-top:12px">
+    <span class="av" style="width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,${C.violet},${C.pink});color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto">${DANISMAN.bas}</span>
+    <span style="flex:1"><b style="font-size:15px;display:block">${esc(DANISMAN.ad)}</b>
+    <small style="font-size:12px;color:var(--slate)">${esc(DANISMAN.rol)}</small>
+    <small style="display:block;font-size:11.5px;color:#0E9F52;font-weight:600;margin-top:2px">● Çevrimiçi · ${esc(DANISMAN.sure)}</small></span></div>
+  ${sec('Hazır sorular',TABS.find(t=>t.k===S.tab).l)}
+  ${q.map(x=>`<button class="msg" data-act="wa"><span class="mini" style="background:${C.violet}1F;color:${C.violet}">${ic('chat',15)}</span>
+    <span>${esc(x)}</span>${ic('chev',16)}</button>`).join('')}
+  <button class="btn" style="background:#0E9F52;margin-top:8px" data-act="wa">${ic('chat',16)} WhatsApp’tan yaz</button>
+  <div class="g2" style="margin-top:8px">
+    <button class="btn soft" data-act="soon">${ic('phone',15)} Ara</button>
+    <button class="btn soft" data-act="soon">${ic('cal',15)} Randevu al</button></div>
+  <p class="muted" style="text-align:center;margin-top:14px">Seçtiğin soru WhatsApp’ta hazır mesaj olarak açılır · prototip</p></div></div>`;
+}
+
+function voiceSheet(){
+  const v=VOICES.find(x=>x.id===S.voice)||VOICES[0];
+  return `<div class="sheet-in"><div class="pad">${shHead('Öğrenci deneyimi')}
+  <div class="player" style="background:linear-gradient(135deg,${v.c},#171233);margin-top:12px">
+    <span class="pl">${ic('play',24,'currentColor')}</span>
+    <span class="len" style="position:absolute;right:12px;bottom:12px;font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(18,14,41,.55);padding:4px 8px;border-radius:8px">${v.len}</span></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+    <span class="av" style="width:44px;height:44px;border-radius:15px;background:${v.c};color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto">${v.bas}</span>
+    <span style="flex:1"><b style="font-size:15.5px;display:block">${esc(v.ad)}</b>
+    <small style="font-size:12px;color:var(--slate)">${esc(v.uni)} · ${v.yil}</small></span>
+    <span class="badge" style="background:${v.c}1A;color:${v.c}">Doğrulanmış öğrenci</span></div>
+  <p style="font-size:15px;line-height:1.55;margin:14px 0 0;font-style:italic">“${esc(v.q)}”</p>
+  <p class="muted" style="margin-top:10px;font-size:13.5px">${esc(v.full)}</p>
+  ${sec('Diğer deneyimler',VOICES.length-1)}
+  ${VOICES.filter(x=>x.id!==v.id).map(x=>`<button class="file" data-act="vc:${x.id}">
+    <span class="mini" style="background:${x.c};color:#fff">${ic('play',14,'currentColor')}</span>
+    <span class="m"><b>${esc(x.ad)}</b><small>${esc(x.uni)} · ${x.len}</small></span>${ic('chev',16)}</button>`).join('')}
+  <button class="btn soft" style="margin-top:10px" data-act="sh:ask">${ic('chat',15)} Bir öğrenciye / danışmana soru sor</button>
+  <p class="muted" style="text-align:center;margin-top:14px">Videolar demo · prototip</p></div></div>`;
+}
+
 function sheet(){
-  let h=`<div class="sheet-in"><div class="pad">
-  <div style="display:flex;align-items:center;gap:10px">
-    <b style="font-size:20px;flex:1">Bildirimler</b>
-    <button class="sq" data-act="sheet" aria-label="Kapat">${ic('x',16)}</button></div>
+  if(S.sheet==='sos')return sosSheet();
+  if(S.sheet==='ask')return askSheet();
+  if(S.sheet==='voice')return voiceSheet();
+  let h=`<div class="sheet-in"><div class="pad">${shHead('Bildirimler')}
   <div class="nrow" style="margin-top:14px;border-radius:18px;padding:14px">
     <span class="mini" style="background:${C.violet};color:#fff;width:40px;height:40px;border-radius:13px">${ic('cal',18)}</span>
     <span style="flex:1"><b>Günlük özet</b><small>Her sabah 08:30 · ders, evrak, ilan</small></span>
@@ -592,14 +1010,20 @@ function sheet(){
 
 /* ================= RENDER ================= */
 const $=id=>document.getElementById(id);
+let toastT;
+function toast(m){S.toast=m;const el=$('toast');el.textContent=m;el.classList.remove('hide');
+  clearTimeout(toastT);toastT=setTimeout(()=>{S.toast='';el.classList.add('hide');},2200);}
 function render(keepScroll){
   const sc=$('screen'),y=keepScroll?sc.scrollTop:0;
   const t=TABS.find(x=>x.k===S.tab);
   $('top').innerHTML=`<div style="flex:1;min-width:0"><h1>${t.t[0]}</h1><div class="sub">${t.t[1]}</div></div>
-    <button class="bell" data-act="sheet" aria-label="Bildirimler">${ic('bell',18)}<b>2</b></button>`;
-  sc.innerHTML={home,school,islem,rent,food}[S.tab]();
+    <button class="bell" style="background:rgba(255,255,255,.14)" data-act="sh:sos" aria-label="Acil durum">${ic('alert',18)}</button>
+    <button class="bell" data-act="sh:notif" aria-label="Bildirimler">${ic('bell',18)}<b>2</b></button>`;
+  sc.innerHTML={home,school,islem,harita,rent,food}[S.tab]();
   $('tabs').innerHTML=TABS.map(x=>`<button class="tab" data-act="go:${x.k}" ${S.tab===x.k?`style="color:${x.c};background:${x.c}14"`:''}>
     ${ic(x.i,20)}<span>${x.l}</span></button>`).join('');
+  const cartOn=S.tab==='food'&&S.food&&Object.values(S.cart).some(q=>q>0);
+  $('fab').style.bottom=(cartOn?134:76)+'px';
   const sh=$('sheet');
   if(S.sheet){sh.classList.remove('hide');sh.innerHTML=sheet();}else{sh.classList.add('hide');sh.innerHTML='';}
   sc.scrollTop=y;
@@ -610,7 +1034,18 @@ function render(keepScroll){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b)return;
   const a=b.dataset.act, i=a.indexOf(':'), k=i<0?a:a.slice(0,i), v=i<0?'':a.slice(i+1);
-  if(k==='go'){S.tab=v;S.uni=S.dept=S.course=S.rent=S.food=S.order=null;S.cart={};}
+  if(k==='go'){S.tab=v;S.uni=S.dept=S.course=S.rent=S.food=S.order=null;S.cart={};S.sheet=null;}
+  else if(k==='ck'){S.check[v]=!S.check[v];toast(S.check[v]?'Adım tamamlandı ✓':'İşaret kaldırıldı');}
+  else if(k==='co')tog('checkOpen',v);
+  else if(k==='mc'){S.mapCat=v;S.mapSel=null;}
+  else if(k==='ms')tog('mapSel',v);
+  else if(k==='holi')S.holi=!S.holi;
+  else if(k==='vc'){S.voice=v;S.sheet='voice';}
+  else if(k==='sh')S.sheet=v;
+  else if(k==='shx')S.sheet=null;
+  else if(k==='tel'){toast(/^[+0-9 ]+$/.test(v)?v+' aranıyor… (prototip)':v+' · numara resmî kayıttan çekilir');return;}
+  else if(k==='wa'){toast('WhatsApp açılıyor — mesaj hazır (prototip)');return;}
+  else if(k==='soon'){toast('Prototip ekranı · bu akış demoda kapalı');return;}
   else if(k==='uni'){tog('uni',v);S.dept=S.course=null;}
   else if(k==='dept'){tog('dept',v);S.course=null;}
   else if(k==='course')tog('course',v);
@@ -631,7 +1066,6 @@ document.addEventListener('click',e=>{
     const total=items.reduce((s,[n,q])=>s+((f.menu.find(m=>m[0]===n)||[0,0])[1])*q,0);
     S.order={r:f,items,total,no:4800+Math.floor(Math.random()*199)};}
   else if(k==='done'){S.order=null;S.food=null;S.cart={};}
-  else if(k==='sheet')S.sheet=!S.sheet;
   else if(k==='daily')S.daily=!S.daily;
   render(k!=='go');
 });
